@@ -3,9 +3,9 @@
   "theme": "mint",
   "name": "AriProducts",
   "colors": {
-    "primary": "#5358be",
-    "light": "#a09ae6",
-    "dark": "#1f1480"
+    "primary": "#ececec",
+    "light": "#ffffff",
+    "dark": "#161616"
   },
   "favicon": {
     "light": "/images/favicon.png",
@@ -91,8 +91,8 @@
   "navbar": {
     "links": [
       {
-        "label": "Website",
-        "href": "https://ariproducts.aricorp.co.uk/"
+        "href": "https://ariproducts.aricorp.co.uk/legal/terms-of-service",
+        "label": "Policies"
       },
       {
         "label": "Discord Server",
@@ -101,8 +101,8 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "label": "Website",
+      "href": "https://ariproducts.aricorp.co.uk/"
     }
   },
   "contextual": {
@@ -124,12 +124,19 @@
     }
   },
   "thumbnails": {
-    "appearance": "light"
+    "appearance": "dark"
   },
   "styling": {
     "eyebrows": "section"
   },
   "background": {
-    "decoration": "gradient"
+    "color": {
+      "light": "#050505",
+      "dark": "#050505"
+    }
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": true
   }
 }
