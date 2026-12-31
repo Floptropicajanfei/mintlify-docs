@@ -15,24 +15,24 @@ This is the complete tutorial on how to set up AriPoints in Roblox Studio. It is
 
 ## Getting Started
 
-**1. Insert AriPoints into your game**
+<Steps>
+  <Step title="**Insert AriPoints into your game**">
+    After buying AriPoints you will receive a DM from @Vault. Get the file from there or from your [Vault Licenses](https://vaultroblox.com/licenses), then drag it into Roblox Studio.
+  </Step>
+  <Step title="**Put it in ServerScriptService**">
+    Drag the **AriPoints** script into ServerScriptService. Everything else is inside of it, so do not take anything out.
+  </Step>
+  <Step title="**Turn on your security settings**">
+    In Roblox Studio go to **File**, **Experience Settings**, then **Security**. Your game has to be published first. Turn these on and press **Save**:
 
-After buying AriPoints you will receive a DM from @Parcel. Get the file from there or from your [Parcel Product Dashboard](https://my.parcelroblox.com/), then drag it into Roblox Studio.
-
-**2. Put it in ServerScriptService**
-
-Drag the **AriPoints** script into ServerScriptService. Everything else is inside of it, so do not take anything out.
-
-**3. Turn on your security settings**
-
-In Roblox Studio go to **File**, then **Experience Settings**, then **Security**. Your game has to be published first. Turn these on and press **Save**:
-
-* **Allow HTTP Requests** is needed for your license and for ranking people in your group
-* **Enable Studio Access to API Services** is needed for points to save while you test in Studio
+    - **Allow HTTP Requests** is needed for your license and for ranking people in your group
+    - **Enable Studio Access to API Services** is needed for points to save while you test in Studio
+  </Step>
+</Steps>
 
 ## Setting AriPoints Up
 
-Open the **AriPoints** script. This is the config, and it is the only script you need to edit. Open up each section under this to learn how to set it up.
+Open the **AriPoints** script. This is the config and it is the only script you need to edit. Open up each section under this to learn how to set it up.
 
 <AccordionGroup>
   <Accordion title="Group & Ranks">
@@ -46,7 +46,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
 
     **2. Config.Ranks**
 
-    The ranks people can earn. Add one line for each rank, from the lowest to the highest.
+    The ranks people can earn. Add one line for each rank from the lowest to the highest.
 
     ```lua
     Config.Ranks = {
@@ -77,7 +77,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
     ```
 
     <Warning>
-      Do not add ranks here that should never be given out by a game, like your management ranks.
+      Do not add ranks here that should never be given out by a game like your management ranks.
     </Warning>
   </Accordion>
 
@@ -94,7 +94,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
 
     **3. Config.OpenCloud.ApiKey**
 
-    Leave this empty. Roblox does not accept keys that are typed into a script anymore, so it has to be a secret. How to make one is explained under [Ranking people in your group](#ranking-people-in-your-group).
+    Leave this empty. Roblox does not accept keys that are typed into a script anymore so it has to be a secret. How to make one is explained under [Ranking people in your group](#ranking-people-in-your-group).
   </Accordion>
 
   <Accordion title="Earning Points">
@@ -120,7 +120,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
   </Accordion>
 
   <Accordion title="Playtime Points">
-    Points for being in the game, even if they did no tasks. Nobody gets them while they are AFK.
+    Points for being in the game even if they did no tasks. Nobody gets them while they are AFK.
 
     **1. Config.PlaytimePoints.Enabled**
 
@@ -128,7 +128,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
 
     **2. Config.PlaytimePoints.IntervalSeconds**
 
-    How often people get them, in seconds. `120` is every 2 minutes.
+    How often people get them in seconds. `120` is every 2 minutes.
 
     **3. Config.PlaytimePoints.PointsPerInterval**
 
@@ -173,7 +173,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
 
     **4. Config.AFK.MovementThresholdStuds**
 
-    How far they have to move to count as back, in studs.
+    How far they have to move to count as back in studs.
   </Accordion>
 
   <Accordion title="Island">
@@ -189,7 +189,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
 
     **3. Config.Island.Keybind**
 
-    The key that opens it, like `"P"`.
+    The key that opens it like `"P"`.
 
     **4. Config.Island.ShowPoints**
 
@@ -209,7 +209,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
   </Accordion>
 
   <Accordion title="Rebirth">
-    When someone rebirths they go back to 0 points and to the first rank, in the game and in the group. After that they earn more points than before. They also get a code, which staff can check in Discord if you want to give a reward for it.
+    When someone rebirths they go back to 0 points and to the first rank in the game and in the group. After that they earn more points than before. They also get a code which staff can check in Discord if you want to give a reward for it.
 
     **1. Config.Rebirth.Enabled**
 
@@ -241,15 +241,15 @@ Open the **AriPoints** script. This is the config, and it is the only script you
   </Accordion>
 
   <Accordion title="Tasks">
-    You don't have to set up tasks one by one. AriPoints watches what people do in your game and pays them when they finish a job, like cleaning up a spill, washing dishes or using something they were carrying.
+    You don't have to set up tasks one by one. AriPoints watches what people do in your game and pays them when they finish a job like cleaning up a spill, washing dishes or using something they were carrying.
 
     **1. Config.TaskWords**
 
-    If a button doesn't change anything that you can see, AriPoints looks at its words instead. If one of these words is in there, it pays.
+    If a button doesn't change anything that you can see, AriPoints looks at its words instead. If one of these words is in there it pays.
 
     **2. Config.IgnoreWords**
 
-    Buttons with one of these words never pay, like doors, seats and shops.
+    Buttons with one of these words never pay like doors, seats and shops.
 
     If something in your game does not pay, add a word from its button to `TaskWords`. If something pays and it shouldn't, add a word from it to `IgnoreWords`.
   </Accordion>
@@ -273,7 +273,7 @@ Open the **AriPoints** script. This is the config, and it is the only script you
 
     **2. Config.AutoSaveInterval**
 
-    How often everything is saved, in seconds. We recommend keeping it at 10.
+    How often everything is saved in seconds. We recommend keeping it at 10.
 
     **3. Config.HistoryLimit**
 
@@ -285,52 +285,50 @@ Open the **AriPoints** script. This is the config, and it is the only script you
 
 To change ranks in your group, AriPoints needs a key from Roblox. You only have to do this once.
 
-**1. Create the API key**
+<Steps>
+  <Step title="**Create the API key**">
+    Go to [create.roblox.com](https://create.roblox.com), open **Open Cloud**, then **API Keys** and press **Create API Key**.
 
-Go to [create.roblox.com](https://create.roblox.com), open **Open Cloud**, then **API Keys** and press **Create API Key**.
+    Use your own account and not the group. The key can only do what your account can do so you have to be able to edit the game and change ranks in the group.
+  </Step>
+  <Step title="**Add the permissions**">
+    Under Access Permissions add only these two:
 
-Use your own account and not the group. The key can only do what your account can do, so you have to be able to edit the game and change ranks in the group.
+    - **universe-datastores**, choose your game, then allow read, create and update for entries
+    - **groups**, read and write
+  </Step>
+  <Step title="**Save it**">
+    Leave **Restrict IP addresses** off and leave the expiration empty. Press **Save & Generate Key** and copy the key.
 
-**2. Add the permissions**
+    <Warning>
+      You can only see the key once, so keep it somewhere safe. Never share it with anyone and never paste it into a script.
+    </Warning>
+  </Step>
+  <Step title="**Add it as a secret**">
+    On the Creator Dashboard, open your game and go to **Secrets**, then press **Create Secret** and fill it in like this:
 
-Under Access Permissions, add only these two:
+    - The name is `AriPointsOpenCloud`
+    - The secret is the key you copied
+    - The domain is `apis.roblox.com`
 
-* **universe-datastores**, choose your game, then allow read, create and update for entries
-* **groups**, read and write
+    Only the owner of the game can do this. If the game is in a group, it has to be the group owner.
+  </Step>
+  <Step title="**Restart your servers**">
+    Servers that are already open don't know about the new secret yet. New servers will use it straight away.
 
-**3. Save it**
+    <Info>
+      Secrets from the dashboard don't work when you test in Studio, so you will see a warning about it there. That is normal. If you want to test it in Studio too, add the same one under **File**, **Experience Settings**, **Security**, then **Local Secrets**.
+    </Info>
 
-Leave **Restrict IP addresses** off and leave the expiration empty. Press **Save & Generate Key** and copy the key.
-
-<Warning>
-  You can only see the key once, so keep it somewhere safe. Never share it with anyone and never paste it into a script.
-</Warning>
-
-**4. Add it as a secret**
-
-On the Creator Dashboard, open your game and go to **Secrets**, then press **Create Secret** and fill it in like this:
-
-* The name is `AriPointsOpenCloud`
-* The secret is the key you copied
-* The domain is `apis.roblox.com`
-
-Only the owner of the game can do this. If the game is in a group, it has to be the group owner.
-
-**5. Restart your servers**
-
-Servers that are already open don't know about the new secret yet. New servers will use it straight away.
-
-<Info>
-  Secrets from the dashboard don't work when you test in Studio, so you will see a warning about it there. That is normal. If you want to test it in Studio too, add the same one under **File**, **Experience Settings**, **Security**, then **Local Secrets**.
-</Info>
-
-<Info>
-  Roblox turns off keys that nobody has used for 60 days. If that happens, go back to API Keys and turn it off and on again.
-</Info>
+    <Info>
+      Roblox turns off keys that nobody has used for 60 days. If that happens, go back to API Keys and turn it off and on again.
+    </Info>
+  </Step>
+</Steps>
 
 # Discord Bot Setting Up
 
-AriPoints comes with a Discord bot, so your staff can check points, give points and change ranks from your server. Please look at the [Discord Bot](/AriPoints/Discord-Bot) page.
+AriPoints comes with a Discord bot so your staff can check points, give points and change ranks from your server. Please look at the [Discord Bot](/AriPoints/Discord-Bot) page.
 
 # Using it with AriPOS
 

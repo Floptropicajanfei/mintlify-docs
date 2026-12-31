@@ -3,7 +3,7 @@ title: "Custom Menu"
 description: "How to add your own food, drinks and anything else you sell to AriPOS."
 ---
 
-Everything you sell is in the **AriPOSConfig** script, right at the bottom. You add it once and it shows on the registers, handhelds, kiosks and the AriPOS Phone.
+Everything you sell is in the **AriPOSConfig** script. You add it once and it shows on the registers, handhelds, kiosks and the AriPOS Phone.
 
 # Adding your menu
 
@@ -17,7 +17,7 @@ Categories = { "Hot drinks", "Cold drinks", "Food", "Sweet" },
 
 **2. Put them on your devices**
 
-Each device has its own `Tabs`, so you can choose what shows where. Find `Tabs` under `Register`, `Handheld` and `Kiosk` and add your categories there too.
+Each device has its own `Tabs` so you can choose what shows where. Find `Tabs` under `Register`, `Handheld` and `Kiosk` and add your categories there too.
 
 ```lua
 Kiosk = {
@@ -26,12 +26,12 @@ Kiosk = {
 ```
 
 <Warning>
-  Categories have to be spelled the same everywhere, capitals too. If one doesn't match, it won't show.
+  Categories have to be spelled the same everywhere. If one doesn't match, it won't show.
 </Warning>
 
 **3. Copy an item**
 
-Find `Menu`. Each item is between `Start Paste` and `End Paste`, so copy one of those blocks and paste it under the last one.
+Find `Menu`. Each item is between `Start Paste` and `End Paste` so copy one of those blocks and paste it under the last one.
 
 ```lua
 -- Start Paste
@@ -53,13 +53,13 @@ Find `Menu`. Each item is between `Start Paste` and `End Paste`, so copy one of 
 
 # Options
 
-Options are things people can choose, like a size or the type of milk. You can add as many as you want, or leave it as `Options = {}` if the item has none.
+Options are things people can choose like a size or the type of milk. You can add as many as you want or leave it as `Options = {}` if the item has none.
 
 The **first** choice is always the one that is picked already. Add a `Price` to a choice if it costs extra, and leave it out if it doesn't.
 
 # Stock
 
-If you only want to sell a certain amount, add `Stock` to the item.
+If you only want to sell a certain amount add `Stock` to the item.
 
 ```lua
 { Name = "Croissant", Image = "rbxassetid://123456", Price = 2.50, Category = "Food", Description = "Baked this morning", Stock = 20,
@@ -70,27 +70,22 @@ It counts down as people buy it and says sold out once it gets to 0. Every new s
 
 # Giving people what they bought
 
-<Info>
-  This is new in V1.2.1.
-</Info>
+<Steps>
+  <Step title="**Get your tool**">
+    It has to be a normal Roblox `Tool` like a coffee cup or a sandwich.
+  </Step>
+  <Step title="**Name it the same as the item**">
+    If the item is called `Latte`, the tool has to be called `Latte`. Capitals don't matter here.
+  </Step>
+  <Step title="**Put it in AriPOS Items**">
+    This is the folder called `AriPOS Items` inside of the AriPOS folder.
+  </Step>
+  <Step title="**Turn it on**">
+    Make sure that `GiveItems` is `true` under `Orders` in the config.
 
-**1. Get your tool**
-
-It has to be a normal Roblox `Tool`, like a coffee cup or a sandwich.
-
-**2. Name it the same as the item**
-
-If the item is called `Latte`, the tool has to be called `Latte`. Capitals don't matter here.
-
-**3. Put it in AriPOS Items**
-
-This is the folder called `AriPOS Items` inside of the AriPOS folder.
-
-**4. Turn it on**
-
-Make sure that `GiveItems` is `true` under `Orders` in the config.
-
-When someone pays, the tools go into their backpack. They get up to 10 of each item in one order. If they are on a tab, they get them as soon as it goes on the tab.
+    When someone pays, the tools go into their backpack. They get up to 10 of each item in one order. If they are on a tab, they get them as soon as it goes on the tab.
+  </Step>
+</Steps>
 
 # Final Checks
 

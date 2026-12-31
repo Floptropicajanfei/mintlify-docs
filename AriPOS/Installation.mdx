@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-description: "This is the full tutorial on how to install and set up AriPOS in your game. Before contacting support about setting up AriPOS, please read through this page."
+description: "This is the full tutorial on how to install and set up AriPOS in your game. Before contacting support about setting up AriPOS. Please read through this page."
 ---
 
 ![AriPOS Background Web](/images/AriPOSBackgroundWeb.png)
@@ -10,46 +10,44 @@ description: "This is the full tutorial on how to install and set up AriPOS in y
 This is the complete tutorial on how to set up AriPOS in Roblox Studio. It is written for **AriPOS V1.2.1**. If you have an older version, some of these settings won't be in your config.
 
 <Note>
-  Please make sure that you own the license for AriPOS, you can get it from [AriProducts](https://ariproducts.aricorp.co.uk). Without it AriPOS still works while you test in Studio, but it removes itself in a live game.
+  Please make sure that you own the license for AriPOS, you can get it from [AriProducts](https://discord.gg/ariproducts). Without it AriPOS will not work.
 </Note>
 
 ## Getting Started
 
-**1. Insert AriPOS into your game**
+<Steps>
+  <Step title="**Insert AriPOS into your game**">
+    After buying AriPOS you will receive a DM from @Vault. Get the file from there or from your [Vault Licenses](https://vaultroblox.com/licenses), then drag it into Roblox Studio.
+  </Step>
+  <Step title="**Put the AriPOS folder in Workspace**">
+    AriPOS only runs from Workspace. If it is in ServerStorage or anywhere else, nothing will turn on. Only keep one AriPOS folder in your game.
 
-After buying AriPOS you will receive a DM from @Parcel. Get the file from there or from your [Parcel Product Dashboard](https://my.parcelroblox.com/), then drag it into Roblox Studio.
+    If there is anything called `Delete Me` inside the folder you can delete it.
+  </Step>
+  <Step title="**Allow HTTP requests**">
+    In Roblox Studio go to **File**,  **Experience Settings**, then **Security**. Turn on **Allow HTTP Requests** and press **Save**. Your game has to be published first.
+  </Step>
+  <Step title="**Place your registers and kiosks**">
+    Move the models to where you want them in your store. You will find them here:
 
-**2. Put the AriPOS folder in Workspace**
+    - `Registers` has the register and the charging dock with its handhelds
+    - `Self-Service` has the kiosks
+    - `Additions`, then `RestaurantPOS` has the kitchen display and the order board
 
-AriPOS only runs from **Workspace**. If it is in ServerStorage or anywhere else, nothing will turn on. Only keep one AriPOS folder in your game.
-
-If there is anything called `Delete Me` inside the folder, you can delete it.
-
-**3. Allow HTTP requests**
-
-AriPOS needs this to check your license. In Roblox Studio go to **File**, then **Experience Settings**, then **Security**. Turn on **Allow HTTP Requests** and press **Save**. Your game has to be published first.
-
-**4. Place your registers and kiosks**
-
-Move the models to where you want them in your store. You will find them here:
-
-* `Registers` has the register and the charging dock with its handhelds
-* `Self-Service` has the kiosks
-* `Additions`, then `RestaurantPOS` has the kitchen display and the order board
-
-You can delete the ones you don't need. If you want more of one, look at [More Devices](/AriPOS/More-Devices).
+    You can delete the ones you don't need. If you want more of one, look at [More Devices](/AriPOS/More-Devices).
+  </Step>
+</Steps>
 
 <Warning>
-  Do not take anything out of the folders and do not edit any script other than AriPOSConfig. The only things you should move out are the command plugins for Adonis and Basic Admin Essentials, which are explained in [Commands](/AriPOS/Commands).
+  Do not take anything out of the folders and do not edit any script other than AriPOSConfig. The only things you should move out are the command plugins for Adonis and Basic Admin Essentials which are explained in [Commands](/AriPOS/Commands).
 </Warning>
 
 ## Setting AriPOS Up
 
-Open the **AriPOSConfig** script inside the AriPOS folder. Everything you can change is in there, and it is split into sections.
+Open the **AriPOSConfig** module script inside the AriPOS folder. Everything you can change is in there.
 
 * `true` turns something on and `false` turns it off
 * Colours are `Color3.fromRGB(red, green, blue)`, each from 0 to 255
-* Times are in seconds unless it says otherwise
 
 Open up each section under this to learn how to set it up.
 
@@ -65,7 +63,7 @@ Open up each section under this to learn how to set it up.
 
     **2. Store.Currency**
 
-    This goes in front of every price. It can be anything, like `"$"`, `"£"` or `"R$"`.
+    This goes in front of every price. It can be anything, like `"$"`, `"£"` , `"R$"`, etc.
 
     **3. Store.TaxRate**
 
@@ -73,17 +71,17 @@ Open up each section under this to learn how to set it up.
 
     **4. Store.TaxName**
 
-    What the tax is called on receipts, like `"VAT"`.
+    What the tax is called on receipts, for example `"VAT"`.
 
     **5. Store.OrderNumbers**
 
-    Order numbers count up from `Start`, and go back to `Start` after `Max`.
+    Order numbers count up from `Start` and go back to `Start` after `Max`.
   </Accordion>
 
   <Accordion title="Time">
     **1. Time.Zone**
 
-    The time zone used on the screens and receipts. `"Local"` shows every player the time where they are. You can also use zones like `"UTC"`, `"UK"`, `"Europe"`, `"US Eastern"`, `"US Pacific"` or `"Sydney"`.
+    The time zone used on the screens and receipts. `"Local"` shows every player the time where they are. You can also use zones like `"UTC"`, `"UK"`, `"Europe"`, `"US Eastern"`, `"US Pacific"`, `"Sydney"`, etc.
 
     **2. Time.Clock**
 
@@ -104,12 +102,12 @@ Open up each section under this to learn how to set it up.
     The lowest group rank that counts as staff. Staff can use the registers, the handheld and the kitchen display. This is the rank number from 0 to 255, not the name of the rank.
 
     <Warning>
-      If you leave this at `0`, everybody in your game is staff.
+      If you leave this at `0` everybody in your game is staff.
     </Warning>
 
     **3. Staff.Users**
 
-    Anyone else who should be staff, by User ID, even if they are not in your group.
+    Anyone else who should be staff by User ID even if they are not in your group.
 
     ```lua
     Users = { 123456, 654321 },
@@ -125,7 +123,7 @@ Open up each section under this to learn how to set it up.
 
     **6. Staff.Managers**
 
-    Anyone else who should be a manager, by User ID.
+    Anyone else who should be a manager by User ID.
 
     **7. Staff.StudioEveryoneIsManager**
 
@@ -167,7 +165,7 @@ Open up each section under this to learn how to set it up.
 
     **5. Payments.PhoneRange**
 
-    How close a phone has to be to a register to pay, in studs.
+    How close a phone has to be to a register to pay in studs.
 
     **6. Payments.SplitBill**
 
@@ -186,7 +184,7 @@ Open up each section under this to learn how to set it up.
     After paying, customers can tip the person who served them in Robux. New in V1.2.1.
 
     * `Enabled` turns tips on or off
-    * `Amounts` are the buttons they can pick from. You can have up to 6, each from 10 to 500 Robux
+    * `Amounts` are the buttons they can pick from. You can **have up to 6, each from 10 to 500 Robux**
 
     ```lua
     Tips = {
@@ -196,7 +194,7 @@ Open up each section under this to learn how to set it up.
     ```
 
     <Info>
-      Only customers with Roblox Plus can tip, this is a Roblox rule. Roblox gives 90% to the staff member and 10% to your game. In Studio no Robux are taken, it is only a test.
+      Only customers with Roblox Plus can tip. Roblox gives 90% to the staff member and 10% to your game. In Studio no Robux are taken.
     </Info>
 
     **10. Payments.Wallet**
@@ -208,11 +206,11 @@ Open up each section under this to learn how to set it up.
 
     **11. Payments.Tabs**
 
-    Tabs let people order now and pay later, like at a bar. `Enabled` turns them on, then `Registers` and `Handheld` choose where they can be used.
+    Tabs let people order now and pay later like at a bar. `Enabled` turns them on, `Registers` and `Handheld` choose where they can be used.
   </Accordion>
 
   <Accordion title="Tills">
-    This is about signing in to registers and handhelds. All of it is new in V1.2.1.
+    This is about signing in to registers and handhelds.
 
     **1. Tills.OneEach**
 
@@ -288,7 +286,7 @@ Open up each section under this to learn how to set it up.
 
     **4. Handheld.Tilt**
 
-    How far the screen tips up towards you, in degrees.
+    How far the screen tips up towards you in degrees.
 
     **5. Handheld.Tint**
 
@@ -300,7 +298,7 @@ Open up each section under this to learn how to set it up.
 
     **7. Handheld.TapRange**
 
-    How close a customer's phone has to be to a handheld that is waiting to be paid, in studs.
+    How close a customer's phone has to be to a handheld that is waiting to be paid in studs.
 
     **8. Handheld.LockStaff**
 
@@ -366,7 +364,7 @@ Open up each section under this to learn how to set it up.
 
     **2. Orders.TypedNotes**
 
-    Lets people write their own note too. Roblox filters it, and it is limited to one a minute.
+    Lets people write their own note too. Roblox filters it. It is limited to one a minute.
 
     **3. Orders.AllergiesEnabled**
 
@@ -384,7 +382,7 @@ Open up each section under this to learn how to set it up.
 
     **2. Kitchen.WarnAfter and Kitchen.LateAfter**
 
-    How long before a ticket turns amber, and how long before it turns red.
+    How long before a ticket turns amber and how long before it turns red.
 
     **3. Kitchen.OneAtATime**
 
@@ -470,7 +468,7 @@ Open up each section under this to learn how to set it up.
 
     **2. Camera.ZoomFill**
 
-    How much of your view a screen fills when you use it, from `0.5` to `1`.
+    How much of your view a screen fills when you use it from `0.5` to `1`.
 
     **3. Camera.ZoomFov and Camera.ZoomTime**
 
@@ -512,7 +510,7 @@ Open up each section under this to learn how to set it up.
 
     **4. DiscountCodes**
 
-    Codes that customers type in on a kiosk or their phone. Use `Percent` to take a percentage off, or `Amount` to take off an amount of your currency. Capitals don't matter. New in V1.2.1.
+    Codes that customers type in on a kiosk or their phone. Use `Percent` to take a percentage off or `Amount` to take off an amount of your currency. Capitals don't matter. New in V1.2.1.
 
     ```lua
     DiscountCodes = {
@@ -528,15 +526,17 @@ Open up each section under this to learn how to set it up.
 
 ## Testing it
 
-**1. Press Play in Studio**
-
-**2. Press Sign in on a register**
-
-**3. Add something from the menu and press Charge**
-
-**4. Pay for it with your AriPOS Phone or by card**
-
-If you see `[AriPOS] running` and a number of devices in the Output, everything has been found.
+<Steps>
+  <Step title="**Press Play in Studio**">
+  </Step>
+  <Step title="**Press Sign in on a register**">
+  </Step>
+  <Step title="**Add something from the menu and press Charge**">
+  </Step>
+  <Step title="**Pay for it with your AriPOS Phone or by card**">
+    If you see `[AriPOS] running` and a number of devices in the Output, everything has been found.
+  </Step>
+</Steps>
 
 # That's it!
 
@@ -547,10 +547,6 @@ That is it! AriPOS is ready to be used in your game.
 <AccordionGroup>
   <Accordion title="Nothing turns on">
     Check that the AriPOS folder is in Workspace and that you only have one of them. Then look at the Output for anything that starts with `[AriPOS]` and find it on the [Errors](/AriPOS/Errors) page.
-  </Accordion>
-
-  <Accordion title="It works in Studio but disappears in my live game">
-    Your license was not found. Check that **Allow HTTP Requests** is on in your Experience Settings. If it still happens, please contact support in our [Discord server](https://discord.gg/ariproducts).
   </Accordion>
 
   <Accordion title="A category is missing on the kiosk or register">

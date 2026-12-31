@@ -3,7 +3,7 @@ title: "Errors"
 description: "Every error and message in AriPoints and what it means."
 ---
 
-Please look through this page if you are unsure about what an error means before contacting support. You can see them in the **Output** in Studio, or by pressing F9 in your game.
+Please look through this page if you are unsure about what an error means before contacting support. You can see them in the **Output** in Studio or by pressing F9 in your game.
 
 ## Starting up
 
@@ -13,11 +13,11 @@ Your license was not found, so AriPoints has turned itself off. If you own AriPo
 
 ### \[AriPoints] Vault license module unavailable / Vault license check failed
 
-AriPoints could not check your license. Make sure that **Allow HTTP Requests** is on in **File**, then **Experience Settings**, then **Security**. If it is on, Roblox might be having problems, so try again later.
+AriPoints could not check your license. Make sure that **Allow HTTP Requests** is on in **File**, **Experience Settings**, then **Security**. If it is on, Roblox might be having problems so try again later.
 
 ### \[AriPoints] can't find the AriPoints module (the config), keep this script inside it
 
-AriPointsServer was moved out of the AriPoints script. Put it back, or insert AriPoints again.
+AriPointsServer was moved out of the AriPoints script. Put it back or insert AriPoints again.
 
 ### \[AriPoints] no AriPointsLocal in the AriPoints module, nobody will see the island
 
@@ -47,7 +47,7 @@ A rank has no `RoleId` and there is no role with that name in your group. Check 
 
 ### \[AriPoints] couldn't look up the group's roles (\<error>), add RoleId to each rank
 
-One of your ranks has no `RoleId`, and AriPoints could not find it without a working API key. Add a `RoleId` to every rank.
+One of your ranks has no `RoleId` and AriPoints could not find it without a working API key. Add a `RoleId` to every rank.
 
 ### \[AriPoints] no usable ranks, fill in Config.Ranks
 
@@ -69,7 +69,7 @@ This player can't earn points and it tells you why:
 
 ### \[AriPoints] couldn't read the secret 'AriPointsOpenCloud' (Can't find secret with given key)
 
-There is no secret with that name. In Studio this is normal, because secrets only work in live games. If you see it in your live game, follow [Ranking people in your group](/AriPoints/Installation#ranking-people-in-your-group) and check that the name is exactly the same as `SecretName`.
+There is no secret with that name. In Studio this is normal because secrets only work in live games. If you see it in your live game, follow [Ranking people in your group](/AriPoints/Installation#ranking-people-in-your-group) and check that the name is exactly the same as `SecretName`.
 
 ### \[AriPoints] the open cloud key isn't an experience secret yet
 
@@ -77,7 +77,7 @@ This shows together with the one above. People rank up in the game but not in th
 
 ### \[AriPoints] no open cloud key, skipping the group rank change for \<user id>
 
-There is no key at all, so the rank in the group stays the same.
+There is no key at all so the rank in the group stays the same.
 
 ### \[AriPoints] \<player> is \<rank> in game but the group rank didn't change, check Config.OpenCloud
 
@@ -104,7 +104,7 @@ Roblox did not answer when their points were loading. It tries up to 3 times.
 
 ### \[AriPoints] couldn't load \<player>, they play unsaved this time so their real save doesn't get overwritten
 
-Their points could not be loaded. They can still play, but nothing they earn is saved until they rejoin. Their old points are safe.
+Their points could not be loaded. They can still play but nothing they earn is saved until they rejoin. Their old points are safe.
 
 If this happens to everyone in Studio, turn on **Enable Studio Access to API Services** in your security settings.
 
@@ -114,7 +114,7 @@ This belongs to the one above.
 
 ### \[AriPoints] couldn't save \<player>: \<error>
 
-Roblox did not save their points this time. AriPoints saves again after a few seconds, so you only have to worry if it keeps showing.
+Roblox did not save their points this time. AriPoints saves again after a few seconds so you only have to worry if it keeps showing.
 
 ## Plugins and tasks
 
@@ -136,7 +136,7 @@ You put a normal script into the `Plugins` folder. Create a ModuleScript instead
 
 ### AddTask wants a ProximityPrompt or a ClickDetector
 
-A plugin used `api.AddTask` on something else, like the part itself. Point it to the prompt inside of the part.
+A plugin used `api.AddTask` on something else like the part itself. Point it to the prompt inside of the part.
 
 ### \[AriPoints] Rebirth.Tools: no Tool called \<name> in ServerStorage
 
@@ -172,61 +172,13 @@ Only the owner of the game can link the bot. If the game is in a group, it has t
 
 ### \[AriPoints] couldn't subscribe to the discord topic: \<error>
 
-Changes from Discord will still arrive, they just take a few seconds longer.
+Changes from Discord will still arrive. They just take a few seconds longer.
 
 ### \[AriPoints] couldn't tell discord about \<number> thing(s), trying again soon: \<error>
 
 The Discord log could not be updated. It tries again by itself.
 
 If the error is in Discord and not in your game, look at the [Discord Bot](/AriPoints/Discord-Bot) page.
-
-## Non Error logs / warnings
-
-You should not worry about any of these, AriPoints is working.
-
-### \[AriPoints] starting up
-
-The server script has started.
-
-### \[AriPoints] ready. group \<number>, \<number> rank(s), \<number> plugin(s)
-
-Everything has loaded. This is a quick way to check that your group and ranks are right.
-
-### \[AriPoints] plugin on: \<name>
-
-This plugin is running.
-
-### \[AriPoints] watching for tasks in other products
-
-AriPoints is looking for tasks in your game.
-
-### \[AriPoints] listening for the discord bot on 'AriPoints_Discord'
-
-The game is ready for changes from Discord. This shows even if you don't use the bot.
-
-### \[AriPoints] the island only shows for group rank \<number> and up
-
-This is your `Config.MinimumGroupRankToSeePanel`.
-
-### \[AriPoints] who can earn in \<group>: \<roles>
-
-These are all of the roles that can earn points.
-
-### \[AriPoints] everyone can earn (MinimumGroupRankToEarnPoints is 0)
-
-There is no minimum rank for earning points.
-
-### \[AriPoints] loaded \<player>: \<number> points
-
-Their points have loaded.
-
-### \[AriPoints] \<player> did a task: \<name>
-
-They finished a task and got paid for it.
-
-### \[AriPoints] \<player> rebirthed (\<number>), code \<code>
-
-They rebirthed and this is the code they got.
 
 <Note>
   These are up to date for AriPoints V1.1. There might be some that we have missed. How to fix most of them can be found on the [Installation](/AriPoints/Installation) page.

@@ -53,8 +53,7 @@
                   "AriPOS/Custom-Menu",
                   "AriPOS/Custom-Themes",
                   "AriPOS/More-Devices",
-                  "AriPOS/Commands",
-                  "AriPOS/More-Soon"
+                  "AriPOS/Commands"
                 ]
               },
               {
@@ -74,8 +73,7 @@
                 "pages": [
                   "AriPoints/Discord-Bot",
                   "AriPoints/Custom-Quests",
-                  "AriPoints/Custom-Plugins",
-                  "AriPoints/More-Soon"
+                  "AriPoints/Custom-Plugins"
                 ]
               },
               {
@@ -92,7 +90,8 @@
   },
   "logo": {
     "light": "/images/favicon.png",
-    "dark": "/images/favicon.png"
+    "dark": "/images/favicon.png",
+    "href": "https://ariproducts.aricorp.co.uk"
   },
   "navbar": {
     "links": [

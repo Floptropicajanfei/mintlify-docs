@@ -1,6 +1,6 @@
 ---
 title: "Commands"
-description: "How to use AriPOS commands in chat, with Adonis and with Basic Admin Essentials."
+description: "How to use AriPOS commands in chat with Adonis and with Basic Admin Essentials."
 ---
 
 Staff can look after orders from the chat instead of walking to the kitchen display. You don't need an admin system for this, it works by itself.
@@ -17,7 +17,7 @@ Anyone who is staff can use these. Change `104` to the number of the order.
 
 You can only unclaim or complete an order that you claimed yourself.
 
-`/claim`, `/unclaim` and `/complete` work too. To change the `:` to something else, or to turn commands off, go to `Kitchen.Commands` in the config.
+`/claim`, `/unclaim` and `/complete` work too. To change the `:` to something else or to turn commands off go to `Kitchen.Commands` in the config.
 
 ```lua
 Commands = {
@@ -37,13 +37,13 @@ Only managers can use these.
 | Command | What it does |
 | --- | --- |
 | `:code` | Shows all of your codes |
-| `:code add TREAT 10%` | Adds a code that takes 10% off |
-| `:code add TREAT 2` | Adds a code that takes 2 off, in your currency |
-| `:code remove TREAT` | Removes a code you added |
-| `:code off WELCOME10` | Turns off a code from your config |
-| `:code on WELCOME10` | Turns it back on |
+| `:code add POS 10%` | Adds a code that takes 10% off |
+| `:code add POS 2` | Adds a code that takes 2 off in your currency |
+| `:code remove POS` | Removes a code you added |
+| `:code off POS2027` | Turns off a code from your config |
+| `:code on POS2027` | Turns it back on |
 
-A code has to be 3 to 20 letters and numbers, with no spaces.
+A code has to be 3 to 20 letters and numbers with no spaces.
 
 <Note>
   Anything you change with these commands only lasts in that server until it closes. If you want a code to stay, add it to `DiscountCodes` in the config.
@@ -51,33 +51,33 @@ A code has to be 3 to 20 letters and numbers, with no spaces.
 
 # Using Adonis
 
-**1. Open the Adonis folder**
+<Steps>
+  <Step title="**Open the Adonis folder**">
+    It is in the AriPOS folder, inside `Additions`.
+  </Step>
+  <Step title="**Move Server-AriPOS into Adonis**">
+    Put it in `Adonis_Loader`, then `Config`, then `Plugins`.
+  </Step>
+  <Step title="**Press Play and check the Output**">
+    It should say `[AriPOS] commands are running through Adonis`.
 
-It is in the AriPOS folder, inside `Additions`.
-
-**2. Move Server-AriPOS into Adonis**
-
-Put it in `Adonis_Loader`, then `Config`, then `Plugins`.
-
-**3. Press Play and check the Output**
-
-It should say `[AriPOS] commands are running through Adonis`.
-
-With Adonis, the commands use the prefix from your Adonis settings. The code command is for Moderators and above.
+    With Adonis the commands use the prefix from your Adonis settings. The code command is for Moderators and above.
+  </Step>
+</Steps>
 
 # Using Basic Admin Essentials
 
-**1. Open the Basic Admin Essentials folder**
-
-It is in the AriPOS folder, inside `Additions`.
-
-**2. Move everything inside of it to your Plugins folder**
-
-Put them in the `Plugins` folder inside Basic Admin Essentials. There is one for each command.
-
-**3. Join your live game to test it**
-
-If it works, the server log says `[AriPOS] commands are running through Basic Admin Essentials`. You can see the log by pressing F9 in your game.
+<Steps>
+  <Step title="**Open the Basic Admin Essentials folder**">
+    It is in the AriPOS folder inside `Additions`.
+  </Step>
+  <Step title="**Move everything inside of it to your Plugins folder**">
+    Put them in the `Plugins` folder inside Basic Admin Essentials. There is one for each command.
+  </Step>
+  <Step title="**Join your live game to test it**">
+    If it works, the server log says `[AriPOS] commands are running through Basic Admin Essentials`. You can see the log by pressing F9 in your game.
+  </Step>
+</Steps>
 
 <Warning>
   Do not change anything inside of these scripts, the commands will stop working.

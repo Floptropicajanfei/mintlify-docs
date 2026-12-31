@@ -5,7 +5,7 @@ description: "How to change the quests in AriPoints and how to add your own."
 
 Quests give people small goals for things they already do, like washing dishes or taking orders. They get points when they finish one. The quest they are on shows on the island.
 
-Everything on this page is in the **Quests** script. Open the AriPoints script, then `Plugins`, and you will find it there.
+Everything on this page is in the **Quests** script. Open the AriPoints script, then `Plugins` and you will find it there.
 
 # How quests work
 
@@ -15,8 +15,6 @@ Everything on this page is in the **Quests** script. Open the AriPoints script, 
 * Challenges are bigger. When someone finishes one, they get extra quests straight away
 
 # Settings
-
-These are at the top of the script.
 
 **1. SLOTS and CHALLENGE_SLOTS**
 
@@ -48,27 +46,29 @@ User IDs of people who always get quests, and of people who never do.
 
 # Adding your own quest
 
-**1. Find QUESTS**
+<Steps>
+  <Step title="**Find QUESTS**">
+    It is the list under the settings.
+  </Step>
+  <Step title="**Copy one of the lines and paste it under the last one**">
+    ```lua
+    { id = "tables", kind = "Task", match = "table", need = 5, pts = 8, text = "Clean 5 tables", short = "Tables" },
+    ```
+  </Step>
+  <Step title="**Change it**">
+    - `id` is its own name, every quest needs a different one
+    - `kind` is what counts, you can find them all under this
+    - `match` is optional. Only tasks with that word in their name count
+    - `need` is how many times they have to do it
+    - `pts` is how many points they get
+    - `text` is what the quest says
+    - `short` is what it says on the island, so keep it to one or two words
 
-It is the list under the settings.
-
-**2. Copy one of the lines and paste it under the last one**
-
-```lua
-{ id = "tables", kind = "Task", match = "table", need = 5, pts = 8, text = "Clean 5 tables", short = "Tables" },
-```
-
-**3. Change it**
-
-* `id` is its own name, every quest needs a different one
-* `kind` is what counts, you can find them all under this
-* `match` is optional. Only tasks with that word in their name count
-* `need` is how many times they have to do it
-* `pts` is how many points they get
-* `text` is what the quest says
-* `short` is what it says on the island, so keep it to one or two words
-
-Challenges work the same way in the `CHALLENGES` list. They also have `extra`, which is how many extra quests someone gets for finishing it.
+    Challenges work the same way in the `CHALLENGES` list. They also have `extra`, which is how many extra quests someone gets for finishing it.
+  </Step>
+  <Step>
+  </Step>
+</Steps>
 
 # Kinds
 
@@ -84,25 +84,28 @@ Challenges work the same way in the `CHALLENGES` list. They also have `extra`, w
 | `Order` | Buying something with AriPOS |
 | `Quests` | Finished quests, this one is only for challenges |
 
-If you don't own AriPOS, add the quests that need it to `OFF` so nobody gets one that they can't finish. These are `"orders5"`, `"cook5"`, `"buy"` and `"rush"`, and the challenge `"c_orders"`.
+If you don't own AriPOS, add the quests that need it to `OFF` so nobody gets one that they can't finish. These are `"orders5"`, `"cook5"`, `"buy"` and `"rush"` and the challenge `"c_orders"`.
 
 # Quests for your own systems
 
 You can make up your own kind and count it from any server script in your game.
 
-**1. Add a quest with your own kind**
+<Steps>
+  <Step title="**Add a quest with your own kind**">
+    ```lua
+    { id = "parcels", kind = "Parcel", need = 3, pts = 10, text = "Deliver 3 parcels", short = "Parcels" },
+    ```
+  </Step>
+  <Step title="**Fire this when someone does it**">
+    ```lua
+    game.ServerStorage.AriPointsQuest:Fire(player, "Parcel", 1)
+    ```
 
-```lua
-{ id = "parcels", kind = "Parcel", need = 3, pts = 10, text = "Deliver 3 parcels", short = "Parcels" },
-```
-
-**2. Fire this when someone does it**
-
-```lua
-game.ServerStorage.AriPointsQuest:Fire(player, "Parcel", 1)
-```
-
-The number at the end is how much it counts for.
+    The number at the end is how much it counts for.
+  </Step>
+  <Step>
+  </Step>
+</Steps>
 
 # Event quests
 

@@ -3,11 +3,11 @@ title: "Errors"
 description: "Every error and message in AriPOS and what it means."
 ---
 
-Please look through this page if you are unsure about what an error means before contacting support. You can see them in the **Output** in Studio, or by pressing F9 in your game.
+Please look through this page if you are unsure about what an error means before contacting support. You can see them in the **Output** in Studio or by pressing F9 in your game.
 
 ### This vault product is not whitelisted
 
-Your license was not found, so AriPOS has removed itself from the game. Check that Allow HTTP Requests is on in **File**, then **Experience Settings**, then **Security**. If you own AriPOS and still see this, please contact support.
+Your license was not found so AriPOS has removed itself from the game. Check that Allow HTTP Requests is on in **File**, **Experience Settings**, then **Security**. If you own AriPOS and still see this, please contact support.
 
 ### \[AriPOS] \<name> is off, \<name> is running instead
 
@@ -15,15 +15,15 @@ You have more than one AriPOS folder in Workspace. Only the newest one runs. Del
 
 ### \[AriPOS] Time Zone "\<zone>" isn't one AriPOS knows, so everyone sees their own time
 
-The zone in `Time.Zone` is spelled wrong or doesn't exist. Use one from the list in the config, like `"UK"` or `"US Eastern"`.
+The zone in `Time.Zone` is spelled wrong or doesn't exist. Use one from the list in the config like `"UK"` or `"US Eastern"`.
 
 ### \[AriPOS] still waiting for the server, trying again
 
-The screens are ready but the server has not answered yet. If it only shows once, you can ignore it. If it keeps showing, look for a red error from AriPOSServer above it. Most of the time it is a mistake in the config.
+The screens are ready but the server has not answered yet. If it only shows once you can ignore it. If it keeps showing, look for a red error from AriPOSServer above it. Most of the time it is a mistake in the config.
 
 ### \[AriPOS] couldn't start: \<error>
 
-Something stopped the screens from loading. This is normally a missing comma or bracket in AriPOSConfig, or something that was moved out of the folder.
+Something stopped the screens from loading. This is normally a missing comma or bracket in AriPOSConfig or something that was moved out of the folder.
 
 ### \[AriPOS] \<action>: \<error>
 
@@ -31,7 +31,7 @@ A button was pressed and something went wrong on the server. The person who pres
 
 ### \[AriPOS] \<screen>: \<error>
 
-One of the screens could not be drawn. This normally means that a setting in the config has the wrong type of value, like text where there should be a number.
+One of the screens could not be drawn. This normally means that a setting in the config has the wrong type of value like text where there should be a number.
 
 ### \[AriPOS] tip: \<error>
 
@@ -43,87 +43,7 @@ A small part of a screen had a problem and was skipped, everything else keeps wo
 
 ### \[AriPOS] add-on \<path>: \<error>
 
-An extra module that was put inside one of the models has an error in it. AriPOS does not come with any, so remove the one it names.
-
-## Messages on the screens
-
-These are not errors, they tell your staff and customers why something didn't go through.
-
-### Staff only / Managers only
-
-Their group rank is too low for that. Check `Staff.MinimumRank` and `Staff.ManagerRank`.
-
-### You're signed in on \<till>. Sign out there first
-
-Each person can only use one till at a time. You can turn this off with `Tills.OneEach`.
-
-### A manager has to say yes to this and none are here
-
-You need a manager in the server for this. You can change what needs one in `ManagerApproval`.
-
-### Get a bit closer
-
-They are too far away from the register or kiosk.
-
-### Not enough \<leaderstat>
-
-`Payments.Wallet` is on and the customer doesn't have enough money in that leaderstat.
-
-### Nobody called \<name> is here
-
-`Payments.OnlyNamedPayer` is on and the username that was typed is not in the server.
-
-### Refunds are off / Splitting the bill is off / Tabs are off here
-
-That feature is turned off in `Payments`.
-
-### That code doesn't work
-
-The discount code is wrong or turned off. After 8 tries in a minute they have to wait before trying again.
-
-### Discount codes are turned off in AriPOSConfig
-
-Someone used the code command while `DiscountCodes.Enabled` is false.
-
-### There's no open order \<number>
-
-The number is wrong, or that order is already collected or cancelled.
-
-### Order \<number> isn't claimed / Only \<name> can do that
-
-Claim an order before you complete it. Only the person who claimed it can finish it or give it back.
-
-### The battery's flat. Put it back on the dock to charge
-
-The handheld has run out. Put it back on the dock, or turn batteries off with `Battery.Enabled`.
-
-### Tips need Roblox Plus
-
-Roblox only lets people with Roblox Plus send tips.
-
-### Couldn't check that note. Pick a quick note instead
-
-Roblox's text filter did not answer, so the note was not added.
-
-## Non Error logs / warnings
-
-You should not worry about any of these, AriPOS is working.
-
-### \[AriPOS] running \<number> devices
-
-The server started and this is how many registers, kiosks and displays it found. If it says 0, your models are not in Workspace.
-
-### \[AriPOS] \<number> screens ready
-
-All of your screens have loaded.
-
-### \[AriPOS] commands are running through \<admin system>
-
-Adonis or Basic Admin Essentials is connected.
-
-### \[AriPOS] Studio skips Roblox's Robux window, so this \<amount> Robux tip was only a test
-
-You tested a tip in Studio. No Robux were sent. In a live game the customer has to confirm it first.
+An extra module that was put inside one of the models has an error in it. AriPOS does not come with any so remove the one it names.
 
 <Note>
   These are up to date for AriPOS V1.2.1. There might be some that we have missed. How to fix most of them can be found on the [Installation](/AriPOS/Installation) page.

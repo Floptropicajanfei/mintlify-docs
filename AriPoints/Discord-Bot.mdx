@@ -7,49 +7,45 @@ With the AriPoints bot, your staff can look after points and ranks without joini
 
 # Setting up the bot
 
-**1. Add the bot to your server**
+<Steps>
+  <Step title="**Add the bot to your server**">
+    If you don't have the invite for the bot, ask for it in our [Discord server](https://discord.gg/ariproducts).
+  </Step>
+  <Step title="**Get your API key ready**">
+    This is the same kind of key that you made on the [Installation](/AriPoints/Installation#ranking-people-in-your-group) page, so you can use that one.
+  </Step>
+  <Step title="**Run /setup**">
+    Press **Enter game and key**, then paste the link of your game and your API key.
 
-If you don't have the invite for the bot yet, ask for it in our [Discord server](https://discord.gg/ariproducts).
+    <Note>
+      A key can only be used in one Discord server. If you have two servers, make a new key for the second one.
+    </Note>
+  </Step>
+  <Step title="**Link your game**">
+    The bot gives you a code. Join your game and type it in the chat like this:
 
-**2. Get your API key ready**
+    ```text
+    !link K7Q2XM9P
+    ```
 
-This is the same kind of key that you made on the [Installation](/AriPoints/Installation#ranking-people-in-your-group) page, so you can use that one.
+    Then go back to Discord and press **Check now**.
 
-**3. Run /setup**
+    - You have to be the owner of the game. If the game is in a group, you have to be the group owner
+    - You can also do this in Studio by pressing Play
+    - The code only works for 15 minutes. Press **New code** if it ran out
 
-Press **Enter game and key**, then paste the link of your game and your API key.
-
-<Note>
-  A key can only be used in one Discord server. If you have two servers, make a new key for the second one.
-</Note>
-
-**4. Link your game**
-
-The bot gives you a code. Join your game and type it in the chat like this:
-
-```text
-!link K7Q2XM9P
-```
-
-Then go back to Discord and press **Check now**.
-
-* You have to be the owner of the game. If the game is in a group, you have to be the group owner
-* You can also do this in Studio by pressing Play
-* The code only works for 15 minutes. Press **New code** if it ran out
-
-If you can't type in the chat, paste the code into `Config.Discord.LinkCode` in the AriPoints config instead and start the game.
-
-**5. Choose your staff role and log channel**
-
-The staff role can use the commands. The log channel shows every change to points, ranks and rebirths.
-
-**6. Choose who can use what**
-
-You can pick different roles for some of the commands. If you leave one empty, the staff role can use it. People with **Administrator** or **Manage Server** can always use everything.
-
-**7. Press Finish**
-
-Your ranks are taken from the game, so there is nothing else to type in.
+    If you can't type in the chat, paste the code into `Config.Discord.LinkCode` in the AriPoints config instead and start the game.
+  </Step>
+  <Step title="**Choose your staff role and log channel**">
+    The staff role can use the commands. The log channel shows every change to points, ranks and rebirths.
+  </Step>
+  <Step title="**Choose who can use what**">
+    You can pick different roles for some of the commands. If you leave one empty, the staff role can use it. People with **Administrator** or **Manage Server** can always use everything.
+  </Step>
+  <Step title="**Press Finish**">
+    Your ranks are taken from the game so there is nothing else to type in.
+  </Step>
+</Steps>
 
 # Commands
 
@@ -69,19 +65,19 @@ Your ranks are taken from the game, so there is nothing else to type in.
 
 When someone rebirths, they get a code with 8 letters and numbers on their screen. They can always find it again in the Rebirth tab.
 
-**1. Ask them for their code**
-
-**2. Run /check-rebirth with the code**
-
-You will see who it belongs to, which rebirth it was, how long it took them and how many tasks they did.
-
-**3. Give them their reward**
-
-You choose what the reward is and you give it to them yourself. The bot never sends any Robux.
-
-**4. Press Mark as paid**
-
-After that the code can't be used again.
+<Steps>
+  <Step title="**Ask them for their code**">
+  </Step>
+  <Step title="**Run /check-rebirth with the code**">
+    You will see who it belongs to, which rebirth it was, how long it took them and how many tasks they did.
+  </Step>
+  <Step title="**Give them their reward**">
+    You choose what the reward is and you give it to them yourself. The bot never sends any Robux.
+  </Step>
+  <Step title="**Press Mark as paid**">
+    After that the code can't be used again.
+  </Step>
+</Steps>
 
 # If something doesn't work
 
@@ -95,7 +91,7 @@ The key is already used in a different Discord server. Create a new one.
 
 ### The key can't reach your game
 
-The key is missing a permission, or you didn't choose your game when you added **universe-datastores**. Go to API Keys and check it.
+The key is missing a permission or you didn't choose your game when you added **universe-datastores**. Go to API Keys and check it.
 
 ### Not yet
 
