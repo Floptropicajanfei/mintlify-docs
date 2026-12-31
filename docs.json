@@ -49,12 +49,25 @@
               {
                 "group": "Features",
                 "pages": []
+              },
+              {
+                "group": "Errors",
+                "pages": []
               }
             ]
           },
           {
             "group": "AriPoints",
-            "pages": []
+            "pages": [
+              {
+                "group": "Features",
+                "pages": []
+              },
+              {
+                "group": "Errors",
+                "pages": []
+              }
+            ]
           }
         ]
       }
