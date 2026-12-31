@@ -1,0 +1,72 @@
+---
+title: "More Devices"
+description: "How to add more registers, kiosks, handhelds and displays to your store."
+---
+
+You can have as many registers, kiosks and displays as you want. AriPOS finds them by itself when the game starts, so there is nothing to add in the config.
+
+# Adding another one
+
+**1. Find the one you want more of**
+
+They are inside `Registers`, `Self-Service` and `Additions` in the AriPOS folder.
+
+**2. Duplicate it**
+
+Click on the whole model and press Ctrl + D, or Cmd + D on a Mac.
+
+**3. Move it into place**
+
+Move it to where you want it. Keep it in the same folder as the one you copied.
+
+**4. Don't change the name**
+
+AriPOS uses the name of the model to know what it is. These words have to stay in the name:
+
+```text
+AriPOS Register
+AriPOS Kiosk
+AriPOS Handheld
+AriPOS Kitchen Display
+AriPOS Order Board
+```
+
+You can add something after it, like `AriPOS Kiosk Upstairs`.
+
+# Handhelds
+
+Handhelds sit in the charging dock. If you need more of them, duplicate the whole dock and not just one handheld. Staff click on a handheld to pick it up.
+
+# Giving a device its own name
+
+Managers see the name of each till on their phone, like Register 1 or Handheld 2. To change it:
+
+**1. Click on the model**
+
+**2. Scroll down to Attributes in the Properties window**
+
+**3. Set POSName**
+
+If there is no `POSName`, add one as a string. Then type the name you want, like `Drive Thru`.
+
+<Info>
+  The handhelds already have a name each. If you duplicate the dock, change the names on the new ones so that you can tell them apart.
+</Info>
+
+# Final Checks
+
+<Check>
+  The model is inside the AriPOS folder in Workspace
+</Check>
+
+<Check>
+  The name still starts with AriPOS and the type of device
+</Check>
+
+<Check>
+  The screen part inside the model has not been renamed or deleted
+</Check>
+
+<Check>
+  The Output says `[AriPOS] running` with the right number of devices when you press Play
+</Check>

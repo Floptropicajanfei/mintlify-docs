@@ -8,8 +8,8 @@
     "dark": "#1f1480"
   },
   "favicon": {
-    "light": "/favicon.png",
-    "dark": "/images/Union.png"
+    "light": "/images/AriIconBlack.png",
+    "dark": "/images/AriIconWhite.png"
   },
   "navigation": {
     "tabs": [
@@ -46,26 +46,43 @@
           {
             "group": "AriPOS",
             "pages": [
+              "AriPOS/Installation",
               {
                 "group": "Features",
-                "pages": []
+                "pages": [
+                  "AriPOS/Custom-Menu",
+                  "AriPOS/Custom-Themes",
+                  "AriPOS/More-Devices",
+                  "AriPOS/Commands",
+                  "AriPOS/More-Soon"
+                ]
               },
               {
                 "group": "Errors",
-                "pages": []
+                "pages": [
+                  "AriPOS/Errors"
+                ]
               }
             ]
           },
           {
             "group": "AriPoints",
             "pages": [
+              "AriPoints/Installation",
               {
                 "group": "Features",
-                "pages": []
+                "pages": [
+                  "AriPoints/Discord-Bot",
+                  "AriPoints/Custom-Quests",
+                  "AriPoints/Custom-Plugins",
+                  "AriPoints/More-Soon"
+                ]
               },
               {
                 "group": "Errors",
-                "pages": []
+                "pages": [
+                  "AriPoints/Errors"
+                ]
               }
             ]
           }
@@ -74,8 +91,8 @@
     ]
   },
   "logo": {
-    "light": "/favicon.png",
-    "dark": "/images/Union.png"
+    "light": "/images/AriIconBlack.png",
+    "dark": "/images/AriIconWhite.png"
   },
   "navbar": {
     "links": [

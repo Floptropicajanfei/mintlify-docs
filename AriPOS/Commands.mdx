@@ -1,0 +1,95 @@
+---
+title: "Commands"
+description: "How to use AriPOS commands in chat, with Adonis and with Basic Admin Essentials."
+---
+
+Staff can look after orders from the chat instead of walking to the kitchen display. You don't need an admin system for this, it works by itself.
+
+# Order commands
+
+Anyone who is staff can use these. Change `104` to the number of the order.
+
+| Command | What it does |
+| --- | --- |
+| `:claim 104` | Claims the order so that everyone knows you are making it |
+| `:unclaim 104` | Gives the order back |
+| `:complete 104` | Marks the order as ready |
+
+You can only unclaim or complete an order that you claimed yourself.
+
+`/claim`, `/unclaim` and `/complete` work too. To change the `:` to something else, or to turn commands off, go to `Kitchen.Commands` in the config.
+
+```lua
+Commands = {
+	Enabled = true,
+	Prefix = ":",
+},
+```
+
+# Discount code commands
+
+<Info>
+  These are new in V1.2.1. `DiscountCodes.Enabled` has to be `true` in your config.
+</Info>
+
+Only managers can use these.
+
+| Command | What it does |
+| --- | --- |
+| `:code` | Shows all of your codes |
+| `:code add TREAT 10%` | Adds a code that takes 10% off |
+| `:code add TREAT 2` | Adds a code that takes 2 off, in your currency |
+| `:code remove TREAT` | Removes a code you added |
+| `:code off WELCOME10` | Turns off a code from your config |
+| `:code on WELCOME10` | Turns it back on |
+
+A code has to be 3 to 20 letters and numbers, with no spaces.
+
+<Note>
+  Anything you change with these commands only lasts in that server until it closes. If you want a code to stay, add it to `DiscountCodes` in the config.
+</Note>
+
+# Using Adonis
+
+**1. Open the Adonis folder**
+
+It is in the AriPOS folder, inside `Additions`.
+
+**2. Move Server-AriPOS into Adonis**
+
+Put it in `Adonis_Loader`, then `Config`, then `Plugins`.
+
+**3. Press Play and check the Output**
+
+It should say `[AriPOS] commands are running through Adonis`.
+
+With Adonis, the commands use the prefix from your Adonis settings. The code command is for Moderators and above.
+
+# Using Basic Admin Essentials
+
+**1. Open the Basic Admin Essentials folder**
+
+It is in the AriPOS folder, inside `Additions`.
+
+**2. Move everything inside of it to your Plugins folder**
+
+Put them in the `Plugins` folder inside Basic Admin Essentials. There is one for each command.
+
+**3. Join your live game to test it**
+
+If it works, the server log says `[AriPOS] commands are running through Basic Admin Essentials`. You can see the log by pressing F9 in your game.
+
+<Warning>
+  Do not change anything inside of these scripts, the commands will stop working.
+</Warning>
+
+# Using your own scripts
+
+If you have your own admin system, you can run the order commands from any server script.
+
+```lua
+local command = game.ServerStorage:WaitForChild("AriPOSCommand")
+local worked, message = command:Invoke(player, "claim", 104)
+```
+
+`worked` is true if it went through, and `message` is what the player gets told.

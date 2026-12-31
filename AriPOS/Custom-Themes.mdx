@@ -1,0 +1,106 @@
+---
+title: "Custom Themes"
+description: "How to change the colours, corners and layouts of AriPOS."
+---
+
+You can make AriPOS match your store. All of this is in the **AriPOSConfig** script and it changes every screen at once.
+
+# Colours
+
+Find `Theme` in the config. Colours are written as `Color3.fromRGB(red, green, blue)`, each from 0 to 255.
+
+```lua
+Theme = {
+	Background = Color3.fromRGB(0, 0, 0),
+	Text = Color3.fromRGB(255, 255, 255),
+	Button = Color3.fromRGB(236, 234, 228),
+},
+```
+
+**1. Main colours**
+
+* `Background` is the screens and cards. It is also the text on the light buttons
+* `Text` is the main text
+* `Button` is the main buttons and the choice you picked
+
+**2. Cards and lines**
+
+* `Tile` is cards, badges and kitchen tickets
+* `Tile2` is the grey buttons
+* `Line` is the lines between things
+* `Sub` is the second line of text
+* `Faint` is the tabs you are not on
+
+**3. Status colours**
+
+* `Good` is paid and ready
+* `Warn` is waiting, getting late and not paid yet
+* `Bad` is declined and late
+* `Accent` is the sold out tags
+
+<Tip>
+  Keep a big difference between `Background` and `Text`, and also between `Background` and `Button`. If they are too close nobody will be able to read your screens.
+</Tip>
+
+# Corners
+
+**1. ButtonCorner and CardCorner**
+
+How round the buttons and the photo cards are. `0` is square.
+
+**2. ScreenCorner**
+
+How round the corners of the screens are. `0` is square, `0.1` is very round and `0.5` is fully round.
+
+**3. ScreenCorners**
+
+The same thing, but for each type of screen. `Merchant` is the staff side of a register and `Customer` is the side that faces the customer.
+
+# Your logo on the kiosk
+
+**1. Upload your logo to Roblox**
+
+A picture with no background looks the best.
+
+**2. Paste the ID into Kiosk.Logo**
+
+```lua
+Logo = "rbxassetid://123456",
+```
+
+**3. Change Kiosk.Color**
+
+This is the colour of the tile behind your logo, use your main brand colour here.
+
+**4. Change the words**
+
+`Title` is the big words on the start screen and `Subtitle` is the line under them.
+
+# Order board layouts
+
+There are four layouts for the order board. Set the one you want in `Board.Template`.
+
+* `"Classic"`
+* `"Split"`
+* `"Spotlight"`
+* `"Tiles"`
+
+If you have more than one board and want them to look different, click on the board's model, add an **Attribute** called `AriPOSTemplate` as a string and type the layout there. That board will use it instead of the config.
+
+# Phone colour
+
+Set `Phone.Tint` to `"Natural"`, `"Silver"`, `"Blue"`, `"Mint"`, `"Lilac"` or `"Black"`. `Handheld.Tint` does the same for the handheld.
+
+# Final Checks
+
+<Check>
+  Every colour has three numbers with commas between them
+</Check>
+
+<Check>
+  There is a comma at the end of each line
+</Check>
+
+<Danger>
+  We do not provide support for custom features. If you change the scripts or the models and something breaks, you will be sent back to this page.
+</Danger>

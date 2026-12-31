@@ -1,0 +1,361 @@
+---
+title: "Installation"
+description: "This is the full tutorial on how to install and set up AriPoints in your game. Before contacting support about setting up AriPoints, please read through this page."
+---
+
+![AriPoints Banner](/images/AriPointsBannerWeb.png)
+
+# Studio Setup
+
+This is the complete tutorial on how to set up AriPoints in Roblox Studio. It is written for **AriPoints V1.1**.
+
+<Note>
+  Please make sure that you own the license for AriPoints, you can get it from [AriProducts](https://ariproducts.aricorp.co.uk). Without it AriPoints still works while you test in Studio, but it turns itself off in a live game.
+</Note>
+
+## Getting Started
+
+**1. Insert AriPoints into your game**
+
+After buying AriPoints you will receive a DM from @Parcel. Get the file from there or from your [Parcel Product Dashboard](https://my.parcelroblox.com/), then drag it into Roblox Studio.
+
+**2. Put it in ServerScriptService**
+
+Drag the **AriPoints** script into ServerScriptService. Everything else is inside of it, so do not take anything out.
+
+**3. Turn on your security settings**
+
+In Roblox Studio go to **File**, then **Experience Settings**, then **Security**. Your game has to be published first. Turn these on and press **Save**:
+
+* **Allow HTTP Requests** is needed for your license and for ranking people in your group
+* **Enable Studio Access to API Services** is needed for points to save while you test in Studio
+
+## Setting AriPoints Up
+
+Open the **AriPoints** script. This is the config, and it is the only script you need to edit. Open up each section under this to learn how to set it up.
+
+<AccordionGroup>
+  <Accordion title="Group & Ranks">
+    **1. Config.GroupId**
+
+    The ID of your Roblox group. It is the number in your group's link:
+
+    ```text
+    https://www.roblox.com/communities/1234567/Your-Group
+    ```
+
+    **2. Config.Ranks**
+
+    The ranks people can earn. Add one line for each rank, from the lowest to the highest.
+
+    ```lua
+    Config.Ranks = {
+    	{ RoleName = "Trainee", Points = 0, RoleId = 111111, GamepassId = 0, Icon = "rbxassetid://123456" },
+    	{ RoleName = "Barista", Points = 100, RoleId = 222222, GamepassId = 0, Icon = "rbxassetid://123456" },
+    	{ RoleName = "Supervisor", Points = 500, RoleId = 333333, GamepassId = 987654, Icon = "rbxassetid://123456" },
+    }
+    ```
+
+    * `RoleName` is the name of the role in your group
+    * `Points` is how many points they need to get it
+    * `RoleId` is the ID of the role
+    * `GamepassId` is for people who want to buy the rank and skip to it. Leave it at `0` if you don't want to sell it
+    * `Icon` is the picture in the shop
+
+    **3. How to get a RoleId**
+
+    This is not the rank number from 0 to 255. Paste this into your browser and replace GROUPID with your group's ID:
+
+    ```text
+    https://groups.roblox.com/v1/groups/GROUPID/roles
+    ```
+
+    You will get something like this. The number after `"id"` is the RoleId.
+
+    ```text
+    {"id":222222,"name":"Barista","rank":10,...}
+    ```
+
+    <Warning>
+      Do not add ranks here that should never be given out by a game, like your management ranks.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Open Cloud">
+    This is what lets AriPoints change people's rank in your group. If you skip it, people still rank up in the game but not in the group.
+
+    **1. Config.OpenCloud.Enabled**
+
+    Should the game rank people in the group by itself?
+
+    **2. Config.OpenCloud.SecretName**
+
+    The name of the secret that your key is saved in. We recommend keeping it as `"AriPointsOpenCloud"`.
+
+    **3. Config.OpenCloud.ApiKey**
+
+    Leave this empty. Roblox does not accept keys that are typed into a script anymore, so it has to be a secret. How to make one is explained under [Ranking people in your group](#ranking-people-in-your-group).
+  </Accordion>
+
+  <Accordion title="Earning Points">
+    **1. Config.PointsPerTask**
+
+    How many points someone gets for each task they finish.
+
+    **2. Config.TaskCooldown**
+
+    How many seconds before the same button pays the same person again.
+
+    **3. Config.MinimumGroupRankToEarnPoints**
+
+    The lowest group rank that can earn points. This is the rank number from 0 to 255. Set it to `0` if everyone can earn.
+
+    **4. Config.MinimumGroupRankToSeePanel**
+
+    The lowest group rank that can see AriPoints on their screen.
+
+    <Info>
+      If someone gets their rank while they are already in the game, it can take a minute until AriPoints shows up for them.
+    </Info>
+  </Accordion>
+
+  <Accordion title="Playtime Points">
+    Points for being in the game, even if they did no tasks. Nobody gets them while they are AFK.
+
+    **1. Config.PlaytimePoints.Enabled**
+
+    Turns them on or off.
+
+    **2. Config.PlaytimePoints.IntervalSeconds**
+
+    How often people get them, in seconds. `120` is every 2 minutes.
+
+    **3. Config.PlaytimePoints.PointsPerInterval**
+
+    How many points they get each time.
+
+    **4. Config.PlaytimePoints.HistoryName**
+
+    What it says in their point history.
+  </Accordion>
+
+  <Accordion title="Point Multipliers">
+    Game passes that give people more points for everything they do.
+
+    ```lua
+    Config.PointMultipliers = {
+    	{ Name = "2x Points", Multiplier = 2, GamepassId = 987654, Icon = "rbxassetid://123456" },
+    }
+    ```
+
+    * `Name` is what it is called in the shop
+    * `Multiplier` is how much it multiplies their points by
+    * `GamepassId` is the ID of your game pass
+    * `Icon` is the picture in the shop
+
+    If someone owns more than one, only the best one counts. A multiplier with the `GamepassId` at `0` is not used.
+  </Accordion>
+
+  <Accordion title="AFK">
+    Stops people from earning while they are not playing.
+
+    **1. Config.AFK.Enabled**
+
+    Turns it on or off. We recommend keeping it on.
+
+    **2. Config.AFK.TimeoutSeconds**
+
+    How long someone can stand still before they count as AFK. `300` is 5 minutes.
+
+    **3. Config.AFK.CheckIntervalSeconds**
+
+    How often it checks. We recommend keeping it at 1.
+
+    **4. Config.AFK.MovementThresholdStuds**
+
+    How far they have to move to count as back, in studs.
+  </Accordion>
+
+  <Accordion title="Island">
+    The island is the small black bar on the screen. Clicking on it opens everything else.
+
+    **1. Config.Island.Position**
+
+    Where it is on the screen. You can pick `"Top"`, `"TopRight"`, `"BottomRight"` or `"BottomLeft"`.
+
+    **2. Config.Island.Icon**
+
+    The picture of your points.
+
+    **3. Config.Island.Keybind**
+
+    The key that opens it, like `"P"`.
+
+    **4. Config.Island.ShowPoints**
+
+    Should people see how many points they have on the island?
+  </Accordion>
+
+  <Accordion title="Shop">
+    Your ranks and multipliers are added to the shop by themselves. If you want to sell other game passes in there too, add them to `Config.Shop`.
+
+    ```lua
+    Config.Shop = {
+    	{ Name = "VIP", GamepassId = 987654, Icon = "rbxassetid://123456", Section = "Extras" },
+    }
+    ```
+
+    `Section` is the heading it shows under. AriPoints only sells the pass, so what the pass does in your game is up to you.
+  </Accordion>
+
+  <Accordion title="Rebirth">
+    When someone rebirths they go back to 0 points and to the first rank, in the game and in the group. After that they earn more points than before. They also get a code, which staff can check in Discord if you want to give a reward for it.
+
+    **1. Config.Rebirth.Enabled**
+
+    Turns rebirths on or off.
+
+    **2. Config.Rebirth.NeedsTopRank**
+
+    Do people have to reach the highest rank before they can rebirth?
+
+    **3. Config.Rebirth.BonusPerRebirth**
+
+    How much more they earn after each rebirth. `0.1` is 10% more each time.
+
+    **4. Config.Rebirth.MaxRebirths**
+
+    How many times someone can rebirth. `0` means there is no limit.
+
+    **5. Config.Rebirth.Tools**
+
+    Tools they get for it. Put the tools in ServerStorage and write their names here.
+
+    ```lua
+    Tools = { "Golden Mop" },
+    ```
+
+    **6. Config.Rebirth.BadgeId**
+
+    A badge they get for it. Leave it at `0` for no badge.
+  </Accordion>
+
+  <Accordion title="Tasks">
+    You don't have to set up tasks one by one. AriPoints watches what people do in your game and pays them when they finish a job, like cleaning up a spill, washing dishes or using something they were carrying.
+
+    **1. Config.TaskWords**
+
+    If a button doesn't change anything that you can see, AriPoints looks at its words instead. If one of these words is in there, it pays.
+
+    **2. Config.IgnoreWords**
+
+    Buttons with one of these words never pay, like doors, seats and shops.
+
+    If something in your game does not pay, add a word from its button to `TaskWords`. If something pays and it shouldn't, add a word from it to `IgnoreWords`.
+  </Accordion>
+
+  <Accordion title="Discord">
+    **1. Config.Discord.LinkCode**
+
+    You only need this if you can't type the link code in the game's chat. The [Discord Bot](/AriPoints/Discord-Bot) page explains it.
+
+    **2. Config.Discord.MessagingTopic and Config.Discord.SyncQueueKey**
+
+    Do not change these, the bot will stop working.
+  </Accordion>
+
+  <Accordion title="Saving">
+    **1. Config.DataStoreName**
+
+    <Warning>
+      Do not change this unless you want everybody to start from 0 again.
+    </Warning>
+
+    **2. Config.AutoSaveInterval**
+
+    How often everything is saved, in seconds. We recommend keeping it at 10.
+
+    **3. Config.HistoryLimit**
+
+    How many lines of point history each person has. We recommend 10 to 50.
+  </Accordion>
+</AccordionGroup>
+
+## Ranking people in your group
+
+To change ranks in your group, AriPoints needs a key from Roblox. You only have to do this once.
+
+**1. Create the API key**
+
+Go to [create.roblox.com](https://create.roblox.com), open **Open Cloud**, then **API Keys** and press **Create API Key**.
+
+Use your own account and not the group. The key can only do what your account can do, so you have to be able to edit the game and change ranks in the group.
+
+**2. Add the permissions**
+
+Under Access Permissions, add only these two:
+
+* **universe-datastores**, choose your game, then allow read, create and update for entries
+* **groups**, read and write
+
+**3. Save it**
+
+Leave **Restrict IP addresses** off and leave the expiration empty. Press **Save & Generate Key** and copy the key.
+
+<Warning>
+  You can only see the key once, so keep it somewhere safe. Never share it with anyone and never paste it into a script.
+</Warning>
+
+**4. Add it as a secret**
+
+On the Creator Dashboard, open your game and go to **Secrets**, then press **Create Secret** and fill it in like this:
+
+* The name is `AriPointsOpenCloud`
+* The secret is the key you copied
+* The domain is `apis.roblox.com`
+
+Only the owner of the game can do this. If the game is in a group, it has to be the group owner.
+
+**5. Restart your servers**
+
+Servers that are already open don't know about the new secret yet. New servers will use it straight away.
+
+<Info>
+  Secrets from the dashboard don't work when you test in Studio, so you will see a warning about it there. That is normal. If you want to test it in Studio too, add the same one under **File**, **Experience Settings**, **Security**, then **Local Secrets**.
+</Info>
+
+<Info>
+  Roblox turns off keys that nobody has used for 60 days. If that happens, go back to API Keys and turn it off and on again.
+</Info>
+
+# Discord Bot Setting Up
+
+AriPoints comes with a Discord bot, so your staff can check points, give points and change ranks from your server. Please look at the [Discord Bot](/AriPoints/Discord-Bot) page.
+
+# Using it with AriPOS
+
+If you also own AriPOS, your staff can earn points for taking and making orders. The plugin for it is on the [Custom Plugins](/AriPoints/Custom-Plugins) page.
+
+# That's it!
+
+That is it! There is nothing else you have to set up in AriPoints.
+
+# Extra Support
+
+<AccordionGroup>
+  <Accordion title="I can't see AriPoints on my screen">
+    Your group rank is lower than `Config.MinimumGroupRankToSeePanel`. Set it to `0` if everyone should see it.
+  </Accordion>
+
+  <Accordion title="I don't get any points">
+    Check `Config.MinimumGroupRankToEarnPoints` first. If your rank is too low, the Output says that you aren't earning and why. You also don't get any points while you are AFK.
+  </Accordion>
+
+  <Accordion title="People rank up in the game but not in the group">
+    The API key is missing or not allowed to do it. Go through [Ranking people in your group](#ranking-people-in-your-group) again. The account that made the key also has to be a higher rank than the ranks it gives out.
+  </Accordion>
+
+  <Accordion title="Points don't save in Studio">
+    Turn on **Enable Studio Access to API Services** in your security settings.
+  </Accordion>
+</AccordionGroup>
