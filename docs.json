@@ -45,6 +45,15 @@
           },
           {
             "group": "AriPOS",
+            "pages": [
+              {
+                "group": "Features",
+                "pages": []
+              }
+            ]
+          },
+          {
+            "group": "AriPoints",
             "pages": []
           }
         ]
