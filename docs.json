@@ -84,8 +84,8 @@
     ]
   },
   "logo": {
-    "light": "/images/favicon.png",
-    "dark": "/images/favicon.png",
+    "light": "/images/ARIPRODUCTSSVGLOGO.svg",
+    "dark": "/images/ARIPRODUCTSSVGLOGO.svg",
     "href": "https://ariproducts.aricorp.co.uk"
   },
   "navbar": {
