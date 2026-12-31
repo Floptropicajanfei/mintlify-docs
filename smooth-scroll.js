@@ -16,6 +16,9 @@
   var time = 0;
   var before = 0;
   var frame = 0;
+  var checked = 0;
+  var target = null;
+  var own = false;
 
   function ease(t) {
     return Math.min(1, 1.001 - Math.pow(2, -10 * t));
@@ -48,6 +51,7 @@
 
   // The side menu, search and code boxes keep their own scroll
   function hasOwnScroll(event) {
+    if (!event.deltaY) return false;
     var path = event.composedPath();
     for (var i = 0; i < path.length; i++) {
       var el = path[i];
@@ -70,11 +74,36 @@
     );
   }
 
+  // Wide code and tables can still be moved left and right
+  function canGoSideways(event) {
+    var path = event.composedPath();
+    for (var i = 0; i < path.length && path[i] !== document.body; i++) {
+      var el = path[i];
+      if (!(el instanceof HTMLElement) || el.scrollWidth <= el.clientWidth + 1) continue;
+      var x = getComputedStyle(el).overflowX;
+      if (x === "auto" || x === "scroll") return true;
+    }
+    return false;
+  }
+
   function onWheel(event) {
     if (event.defaultPrevented || event.ctrlKey || event.shiftKey || calm.matches) return;
-    if (!event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (isLocked() || hasOwnScroll(event)) return stop();
+    // The browser is already moving the page itself, so do not fight it
+    if (!event.cancelable) return stop();
+
+    var sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    if (sideways && canGoSideways(event)) return;
+    // Checked once at the start of a scroll, not on every tiny move
+    var now = performance.now();
+    if (now - checked > 150 || event.target !== target) {
+      own = isLocked() || hasOwnScroll(event);
+      target = event.target;
+    }
+    checked = now;
+    if (own) own = isLocked() || hasOwnScroll(event);
+    if (own) return stop();
     event.preventDefault();
+    if (sideways || !event.deltaY) return;
 
     var size = event.deltaMode === 1 ? 100 / 6 : event.deltaMode === 2 ? window.innerHeight : 1;
     if (!running) current = to = window.scrollY;

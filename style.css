@@ -70,7 +70,7 @@ body textarea {
   background: #ececec;
 }
 
-/* The ferns, fading into nothing so there is never a line */
+/* The ferns, fading into the page colour so there is never a line */
 body::before {
   content: "";
   position: absolute;
@@ -79,16 +79,14 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(2, 6, 3, 0.6), rgba(2, 6, 3, 0.66) 45%, rgba(2, 6, 3, 0.8)),
+    linear-gradient(to bottom, rgba(2, 6, 3, 0.600) 0%, rgba(2, 6, 3, 0.620) 15%, rgba(3, 6, 3, 0.632) 24%, rgba(3, 6, 4, 0.640) 30%, rgba(3, 6, 4, 0.668) 35%, rgba(3, 6, 4, 0.695) 40%, rgba(3, 6, 4, 0.731) 45%, rgba(4, 6, 4, 0.771) 50%, rgba(4, 5, 4, 0.814) 55%, rgba(4, 5, 4, 0.855) 60%, rgba(4, 5, 4, 0.890) 65%, rgba(4, 5, 4, 0.923) 70%, rgba(4, 5, 4, 0.947) 75%, rgba(4, 5, 5, 0.970) 80%, rgba(5, 5, 5, 0.982) 85%, rgba(5, 5, 5, 0.993) 90%, rgba(5, 5, 5, 0.997) 95%, #050505 100%),
     url("https://ariproducts.aricorp.co.uk/ferns.jpg") 50% 30% / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.88) 40%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.48) 60%, rgba(0, 0, 0, 0.28) 70%, rgba(0, 0, 0, 0.12) 80%, rgba(0, 0, 0, 0.03) 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.88) 40%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.48) 60%, rgba(0, 0, 0, 0.28) 70%, rgba(0, 0, 0, 0.12) 80%, rgba(0, 0, 0, 0.03) 90%, transparent 100%);
 }
 
 /* Brighter on the home page, like the front of the website */
 html:has(#sidebar li[id="/"][data-active]) body::before {
   background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.3) 24%, rgba(0, 0, 0, 0.42)),
+    linear-gradient(to bottom, rgba(2, 6, 3, 0.420) 0%, rgba(2, 6, 3, 0.345) 15%, rgba(3, 6, 3, 0.300) 24%, rgba(3, 6, 4, 0.309) 30%, rgba(3, 6, 4, 0.358) 35%, rgba(3, 6, 4, 0.406) 40%, rgba(3, 6, 4, 0.473) 45%, rgba(4, 6, 4, 0.539) 50%, rgba(4, 5, 4, 0.616) 55%, rgba(4, 5, 4, 0.691) 60%, rgba(4, 5, 4, 0.759) 65%, rgba(4, 5, 4, 0.824) 70%, rgba(4, 5, 4, 0.876) 75%, rgba(4, 5, 5, 0.927) 80%, rgba(5, 5, 5, 0.955) 85%, rgba(5, 5, 5, 0.982) 90%, rgba(5, 5, 5, 0.991) 95%, #050505 100%),
     url("https://ariproducts.aricorp.co.uk/ferns.jpg") 50% 30% / cover no-repeat;
 }
 
@@ -102,30 +100,22 @@ html #navbar #navbar-transition {
   pointer-events: none;
 }
 
-html #navbar #navbar-transition::before,
 html #navbar #navbar-transition::after {
+  content: none;
+}
+
+/* A soft shade with no blur, so there is less to draw while scrolling */
+html #navbar #navbar-transition::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  pointer-events: none;
-}
-
-html #navbar #navbar-transition::before {
   height: calc(100% + 3.25rem);
-  background: linear-gradient(to bottom, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.9) 25%, rgba(5, 5, 5, 0.78) 42%, rgba(5, 5, 5, 0.58) 56%, rgba(5, 5, 5, 0.36) 69%, rgba(5, 5, 5, 0.17) 81%, rgba(5, 5, 5, 0.05) 91%, rgba(5, 5, 5, 0) 100%);
-}
-
-html #navbar #navbar-transition::after {
-  height: calc(100% + 1.75rem);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0.4) 68%, rgba(0, 0, 0, 0.15) 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0.4) 68%, rgba(0, 0, 0, 0.15) 84%, transparent 100%);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(5, 5, 5, 0.97) 0%, rgba(5, 5, 5, 0.95) 25%, rgba(5, 5, 5, 0.86) 42%, rgba(5, 5, 5, 0.66) 56%, rgba(5, 5, 5, 0.41) 69%, rgba(5, 5, 5, 0.19) 81%, rgba(5, 5, 5, 0.06) 91%, rgba(5, 5, 5, 0) 100%);
 }
 
 @supports (animation-timeline: scroll()) {
-  html #navbar #navbar-transition::before,
-  html #navbar #navbar-transition::after {
+  html #navbar #navbar-transition::before {
     animation: ari-bar linear both;
     animation-timeline: scroll(root);
     animation-range: 0px 90px;
