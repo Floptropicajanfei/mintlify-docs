@@ -42,6 +42,49 @@
               },
               "updates"
             ]
+          },
+          {
+            "group": "AriPOS",
+            "pages": [
+              "AriPOS/Installation",
+              {
+                "group": "Features",
+                "pages": [
+                  "AriPOS/Custom-Menu",
+                  "AriPOS/Custom-Themes",
+                  "AriPOS/More-Devices",
+                  "AriPOS/Commands",
+                  "AriPOS/More-Soon"
+                ]
+              },
+              {
+                "group": "Errors",
+                "pages": [
+                  "AriPOS/Errors"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "AriPoints",
+            "pages": [
+              "AriPoints/Installation",
+              {
+                "group": "Features",
+                "pages": [
+                  "AriPoints/Discord-Bot",
+                  "AriPoints/Custom-Quests",
+                  "AriPoints/Custom-Plugins",
+                  "AriPoints/More-Soon"
+                ]
+              },
+              {
+                "group": "Errors",
+                "pages": [
+                  "AriPoints/Errors"
+                ]
+              }
+            ]
           }
         ]
       }

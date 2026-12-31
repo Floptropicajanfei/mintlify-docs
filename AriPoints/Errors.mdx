@@ -1,0 +1,235 @@
+---
+title: "Errors"
+description: "Every error and message in AriPoints and what it means."
+---
+
+Please look through this page if you are unsure about what an error means before contacting support. You can see them in the **Output** in Studio, or by pressing F9 in your game.
+
+## Starting up
+
+### \[AriPoints] This vault product is not whitelisted
+
+Your license was not found, so AriPoints has turned itself off. If you own AriPoints and still see this, please contact support.
+
+### \[AriPoints] Vault license module unavailable / Vault license check failed
+
+AriPoints could not check your license. Make sure that **Allow HTTP Requests** is on in **File**, then **Experience Settings**, then **Security**. If it is on, Roblox might be having problems, so try again later.
+
+### \[AriPoints] can't find the AriPoints module (the config), keep this script inside it
+
+AriPointsServer was moved out of the AriPoints script. Put it back, or insert AriPoints again.
+
+### \[AriPoints] no AriPointsLocal in the AriPoints module, nobody will see the island
+
+AriPointsLocal was moved, renamed or deleted. Put it back inside of the AriPoints script.
+
+### \[AriPoints] can't find the remotes, is AriPointsServer running?
+
+The server part of AriPoints stopped before it was ready. Look for another AriPoints error above it and fix that one first.
+
+### \[AriPoints] couldn't get the config from the server: \<error>
+
+This is the same as the one above, look for the first AriPoints error.
+
+## Group and ranks
+
+### \[AriPoints] GroupId is 0, group ranking won't work
+
+You haven't added your group. Put your group's ID in `Config.GroupId`.
+
+### \[AriPoints] GroupId \<number> doesn't exist (or roblox is down)
+
+The ID in `Config.GroupId` is wrong. Nobody can earn points until it is fixed.
+
+### \[AriPoints] no role called '\<name>' in group \<number>, skipping it
+
+A rank has no `RoleId` and there is no role with that name in your group. Check how it is spelled or add the `RoleId`.
+
+### \[AriPoints] couldn't look up the group's roles (\<error>), add RoleId to each rank
+
+One of your ranks has no `RoleId`, and AriPoints could not find it without a working API key. Add a `RoleId` to every rank.
+
+### \[AriPoints] no usable ranks, fill in Config.Ranks
+
+`Config.Ranks` is empty or none of the ranks could be used. AriPoints will not start without at least one.
+
+### \[AriPoints] nobody in \<group> can earn, no role is rank \<number> or higher
+
+`Config.MinimumGroupRankToEarnPoints` is higher than every role in your group. Make it lower.
+
+### \[AriPoints] \<player> isn't earning: \<reason>
+
+This player can't earn points and it tells you why:
+
+* `not in the group` means that they have to join your group first
+* `group rank 1 is below 10` means that their rank is too low
+* `couldn't check their group rank` means that Roblox did not answer, it tries again by itself
+
+## Open Cloud
+
+### \[AriPoints] couldn't read the secret 'AriPointsOpenCloud' (Can't find secret with given key)
+
+There is no secret with that name. In Studio this is normal, because secrets only work in live games. If you see it in your live game, follow [Ranking people in your group](/AriPoints/Installation#ranking-people-in-your-group) and check that the name is exactly the same as `SecretName`.
+
+### \[AriPoints] the open cloud key isn't an experience secret yet
+
+This shows together with the one above. People rank up in the game but not in the group until you add the secret.
+
+### \[AriPoints] no open cloud key, skipping the group rank change for \<user id>
+
+There is no key at all, so the rank in the group stays the same.
+
+### \[AriPoints] \<player> is \<rank> in game but the group rank didn't change, check Config.OpenCloud
+
+They ranked up in the game but Roblox did not change the role in the group. The line above it tells you why.
+
+### \[AriPoints] couldn't change the group role for \<user id>: \<error>
+
+* `401` means that the key is wrong, expired or turned off
+* `403` means that the key is missing the groups permission, or the account that made it is not allowed to give out that rank
+
+### \[AriPoints] membership lookup failed for \<user id> (\<status>): \<error>
+
+AriPoints could not find the player in your group. The numbers mean the same as in the one above.
+
+### \[AriPoints] no group membership for \<user id>, are they in the group?
+
+The player is not in your group, so their rank can't be changed.
+
+## Saving
+
+### \[AriPoints] couldn't load \<player> (\<error>), trying again
+
+Roblox did not answer when their points were loading. It tries up to 3 times.
+
+### \[AriPoints] couldn't load \<player>, they play unsaved this time so their real save doesn't get overwritten
+
+Their points could not be loaded. They can still play, but nothing they earn is saved until they rejoin. Their old points are safe.
+
+If this happens to everyone in Studio, turn on **Enable Studio Access to API Services** in your security settings.
+
+### \[AriPoints] not saving \<player>, their data never loaded
+
+This belongs to the one above.
+
+### \[AriPoints] couldn't save \<player>: \<error>
+
+Roblox did not save their points this time. AriPoints saves again after a few seconds, so you only have to worry if it keeps showing.
+
+## Plugins and tasks
+
+### \[AriPoints] plugin \<name> didn't load: \<error>
+
+There is a mistake in the plugin's code. The error tells you which line it is on.
+
+### \[AriPoints] plugin \<name> has to return a table
+
+The plugin is missing `return Plugin` at the end.
+
+### \[AriPoints] plugin \<name> broke: \<error>
+
+The plugin started and then had an error. Everything else in AriPoints keeps working.
+
+### \[AriPoints] \<name> in Plugins isn't a ModuleScript, plugins are ModuleScripts only
+
+You put a normal script into the `Plugins` folder. Create a ModuleScript instead.
+
+### AddTask wants a ProximityPrompt or a ClickDetector
+
+A plugin used `api.AddTask` on something else, like the part itself. Point it to the prompt inside of the part.
+
+### \[AriPoints] Rebirth.Tools: no Tool called \<name> in ServerStorage
+
+A tool in `Config.Rebirth.Tools` is spelled wrong or is not in ServerStorage.
+
+### \[AriPoints] couldn't save a rebirth code: \<error>
+
+Roblox did not answer, so the rebirth did not go through. The player keeps their points and can try again.
+
+## Island
+
+### \[AriPoints] Island.Keybind '\<key>' isn't a key, using P
+
+`Config.Island.Keybind` has to be the name of one key, like `"P"` or `"M"`.
+
+### \[AriPoints] Island.Position should be Top, TopRight, BottomRight or BottomLeft, using Top
+
+`Config.Island.Position` is spelled wrong. Capitals matter here.
+
+### \[AriPoints] Config.Island.Icon isn't set, the island's points icon will be blank
+
+Add the ID of a picture to `Config.Island.Icon`.
+
+### \[AriPoints] the shop didn't load
+
+The shop could not be opened. Please send this to support with a picture of your Output.
+
+## Discord
+
+### \[AriPoints] \<player> tried to link the bot but isn't the game's owner
+
+Only the owner of the game can link the bot. If the game is in a group, it has to be the group owner.
+
+### \[AriPoints] couldn't subscribe to the discord topic: \<error>
+
+Changes from Discord will still arrive, they just take a few seconds longer.
+
+### \[AriPoints] couldn't tell discord about \<number> thing(s), trying again soon: \<error>
+
+The Discord log could not be updated. It tries again by itself.
+
+If the error is in Discord and not in your game, look at the [Discord Bot](/AriPoints/Discord-Bot) page.
+
+## Non Error logs / warnings
+
+You should not worry about any of these, AriPoints is working.
+
+### \[AriPoints] starting up
+
+The server script has started.
+
+### \[AriPoints] ready. group \<number>, \<number> rank(s), \<number> plugin(s)
+
+Everything has loaded. This is a quick way to check that your group and ranks are right.
+
+### \[AriPoints] plugin on: \<name>
+
+This plugin is running.
+
+### \[AriPoints] watching for tasks in other products
+
+AriPoints is looking for tasks in your game.
+
+### \[AriPoints] listening for the discord bot on 'AriPoints_Discord'
+
+The game is ready for changes from Discord. This shows even if you don't use the bot.
+
+### \[AriPoints] the island only shows for group rank \<number> and up
+
+This is your `Config.MinimumGroupRankToSeePanel`.
+
+### \[AriPoints] who can earn in \<group>: \<roles>
+
+These are all of the roles that can earn points.
+
+### \[AriPoints] everyone can earn (MinimumGroupRankToEarnPoints is 0)
+
+There is no minimum rank for earning points.
+
+### \[AriPoints] loaded \<player>: \<number> points
+
+Their points have loaded.
+
+### \[AriPoints] \<player> did a task: \<name>
+
+They finished a task and got paid for it.
+
+### \[AriPoints] \<player> rebirthed (\<number>), code \<code>
+
+They rebirthed and this is the code they got.
+
+<Note>
+  These are up to date for AriPoints V1.1. There might be some that we have missed. How to fix most of them can be found on the [Installation](/AriPoints/Installation) page.
+</Note>
+
+If you need support or find an error that is not on here, please contact support by joining our discord server [/ariproducts](https://discord.gg/ariproducts)

@@ -1,0 +1,144 @@
+---
+title: "Custom Plugins"
+description: "How to add your own features to AriPoints and how to connect it to AriPOS."
+---
+
+Plugins let you add your own things to AriPoints without editing the main scripts. They are in the `Plugins` folder inside the AriPoints script.
+
+AriPoints already comes with these:
+
+* **Quests** gives people small goals, please look at [Custom Quests](/AriPoints/Custom-Quests)
+* **Leaderboard** adds a tab with the top people
+* **Milestones** tells people when they reach a certain amount of points. You can change how often with `EVERY`
+* **PluginTemplate** is the one you copy to make your own
+
+To turn one off, open it and set `Plugin.Enabled` to `false`.
+
+# Connecting AriPOS
+
+If you own AriPOS, this plugin gives your staff points when they take and make orders.
+
+**1. Create a new ModuleScript**
+
+Put it in the `Plugins` folder and name it `AriPOS`.
+
+**2. Delete what's inside and paste this**
+
+```lua
+local Plugin = {}
+
+Plugin.Name = "AriPOS"
+Plugin.Enabled = true
+
+function Plugin.Server(api)
+	local events = game:GetService("ServerStorage"):WaitForChild("AriPOSEvents", 60)
+	if not events then
+		api.Log("AriPOS isnt in this game, nothing to do")
+		return
+	end
+
+	-- the amounts come from Points in your AriPOSConfig
+	local pts = { TakeOrder = 5, CookOrder = 5 }
+	local ok, config = pcall(function()
+		return require(workspace:WaitForChild("AriPOS", 10):WaitForChild("AriPOSConfig", 10))
+	end)
+	if ok and type(config) == "table" and type(config.Points) == "table" then pts = config.Points end
+
+	events.Event:Connect(function(kind, info)
+		if kind == "OrderPaid" and info.Staff and (pts.TakeOrder or 0) > 0 then
+			api.GivePoints(info.Staff, pts.TakeOrder, "Took order " .. info.Order.Number)
+		elseif kind == "OrderReady" and info.Cook and (pts.CookOrder or 0) > 0 then
+			api.GivePoints(info.Cook, pts.CookOrder, "Made order " .. info.Order.Number)
+		end
+	end)
+	api.Log("paying for AriPOS orders")
+end
+
+return Plugin
+```
+
+**3. Set how many points they get**
+
+This is in your **AriPOSConfig** and not in here. Find `Points` and change `TakeOrder` and `CookOrder`.
+
+**4. Press Play and check the Output**
+
+It should say `[AriPoints] plugin on: AriPOS`.
+
+# Making your own plugin
+
+**1. Duplicate PluginTemplate**
+
+Leave the copy in the `Plugins` folder and give it a new name.
+
+**2. Change the name and turn it on**
+
+```lua
+Plugin.Name = "Weekend Bonus"
+Plugin.Enabled = true
+```
+
+**3. Write your code**
+
+* `Plugin.Server` runs once when the game starts. Use it for points and tasks
+* `Plugin.Client` runs for every player. Use it to change the island
+
+You can delete the one that you don't need.
+
+The template has examples that are commented out, and a list of everything you can use is at the bottom of it.
+
+# Examples
+
+**1. Double points at the weekend**
+
+```lua
+function Plugin.Server(api)
+	api.AddModifier(function(player, points, reason)
+		local day = os.date("!*t").wday
+		if day == 1 or day == 7 then return points * 2 end
+		return points
+	end)
+end
+```
+
+**2. Pay for a button that AriPoints doesn't find by itself**
+
+```lua
+function Plugin.Server(api)
+	api.AddTask(workspace.Kitchen.Oven.ProximityPrompt, 3, "Used the oven")
+end
+```
+
+**3. Change the names of the tabs**
+
+```lua
+function Plugin.Client(api)
+	api.SetText("HistoryTab", "Activity")
+	api.SetText("RanksTab", "Promotions")
+end
+```
+
+**4. Change the green to your own colour**
+
+```lua
+function Plugin.Client(api)
+	api.SetColor("green", Color3.fromRGB(0, 170, 255))
+end
+```
+
+# Giving points from your own scripts
+
+You don't need a plugin for this. It works from any server script in your game.
+
+```lua
+local interop = game.ServerStorage:WaitForChild("AriPointsInterop")
+
+interop.AwardPoints:Invoke(player, 10, "Won the event")
+local points = interop.GetPoints:Invoke(player)
+```
+
+Use a minus number to take points away.
+
+<Danger>
+  We do not provide support for custom plugins. If one breaks your game, turn it off first and see if AriPoints works without it.
+</Danger>

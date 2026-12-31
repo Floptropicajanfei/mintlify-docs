@@ -1,0 +1,563 @@
+---
+title: "Installation"
+description: "This is the full tutorial on how to install and set up AriPOS in your game. Before contacting support about setting up AriPOS, please read through this page."
+---
+
+![AriPOS Background Web](/images/AriPOSBackgroundWeb.png)
+
+# Studio Setup
+
+This is the complete tutorial on how to set up AriPOS in Roblox Studio. It is written for **AriPOS V1.2.1**. If you have an older version, some of these settings won't be in your config.
+
+<Note>
+  Please make sure that you own the license for AriPOS, you can get it from [AriProducts](https://ariproducts.aricorp.co.uk). Without it AriPOS still works while you test in Studio, but it removes itself in a live game.
+</Note>
+
+## Getting Started
+
+**1. Insert AriPOS into your game**
+
+After buying AriPOS you will receive a DM from @Parcel. Get the file from there or from your [Parcel Product Dashboard](https://my.parcelroblox.com/), then drag it into Roblox Studio.
+
+**2. Put the AriPOS folder in Workspace**
+
+AriPOS only runs from **Workspace**. If it is in ServerStorage or anywhere else, nothing will turn on. Only keep one AriPOS folder in your game.
+
+If there is anything called `Delete Me` inside the folder, you can delete it.
+
+**3. Allow HTTP requests**
+
+AriPOS needs this to check your license. In Roblox Studio go to **File**, then **Experience Settings**, then **Security**. Turn on **Allow HTTP Requests** and press **Save**. Your game has to be published first.
+
+**4. Place your registers and kiosks**
+
+Move the models to where you want them in your store. You will find them here:
+
+* `Registers` has the register and the charging dock with its handhelds
+* `Self-Service` has the kiosks
+* `Additions`, then `RestaurantPOS` has the kitchen display and the order board
+
+You can delete the ones you don't need. If you want more of one, look at [More Devices](/AriPOS/More-Devices).
+
+<Warning>
+  Do not take anything out of the folders and do not edit any script other than AriPOSConfig. The only things you should move out are the command plugins for Adonis and Basic Admin Essentials, which are explained in [Commands](/AriPOS/Commands).
+</Warning>
+
+## Setting AriPOS Up
+
+Open the **AriPOSConfig** script inside the AriPOS folder. Everything you can change is in there, and it is split into sections.
+
+* `true` turns something on and `false` turns it off
+* Colours are `Color3.fromRGB(red, green, blue)`, each from 0 to 255
+* Times are in seconds unless it says otherwise
+
+Open up each section under this to learn how to set it up.
+
+<AccordionGroup>
+  <Accordion title="Store">
+    **1. Store.Name**
+
+    The name of your store. It is shown on the screens and on receipts.
+
+    ```lua
+    Name = "AriCafe",
+    ```
+
+    **2. Store.Currency**
+
+    This goes in front of every price. It can be anything, like `"$"`, `"£"` or `"R$"`.
+
+    **3. Store.TaxRate**
+
+    The tax added at checkout, in percent. `20` adds 20%. Set it to `0` to turn tax off.
+
+    **4. Store.TaxName**
+
+    What the tax is called on receipts, like `"VAT"`.
+
+    **5. Store.OrderNumbers**
+
+    Order numbers count up from `Start`, and go back to `Start` after `Max`.
+  </Accordion>
+
+  <Accordion title="Time">
+    **1. Time.Zone**
+
+    The time zone used on the screens and receipts. `"Local"` shows every player the time where they are. You can also use zones like `"UTC"`, `"UK"`, `"Europe"`, `"US Eastern"`, `"US Pacific"` or `"Sydney"`.
+
+    **2. Time.Clock**
+
+    `12` shows times like 4:20 PM and `24` shows 16:20.
+  </Accordion>
+
+  <Accordion title="Staff">
+    **1. Staff.GroupId**
+
+    The ID of your Roblox group. It is the number in your group's link:
+
+    ```text
+    https://www.roblox.com/communities/1234567/Your-Group
+    ```
+
+    **2. Staff.MinimumRank**
+
+    The lowest group rank that counts as staff. Staff can use the registers, the handheld and the kitchen display. This is the rank number from 0 to 255, not the name of the rank.
+
+    <Warning>
+      If you leave this at `0`, everybody in your game is staff.
+    </Warning>
+
+    **3. Staff.Users**
+
+    Anyone else who should be staff, by User ID, even if they are not in your group.
+
+    ```lua
+    Users = { 123456, 654321 },
+    ```
+
+    **4. Staff.StudioEveryoneIsStaff**
+
+    Makes everyone staff while you test in Studio. It does nothing in a live game, so we recommend keeping it on `true`.
+
+    **5. Staff.ManagerRank**
+
+    The lowest rank that gets the manager view on the AriPOS Phone. This should be higher than `MinimumRank`.
+
+    **6. Staff.Managers**
+
+    Anyone else who should be a manager, by User ID.
+
+    **7. Staff.StudioEveryoneIsManager**
+
+    Makes everyone a manager while you test in Studio.
+  </Accordion>
+
+  <Accordion title="Points">
+    <Note>
+      This only works if you own AriPoints and have the AriPOS plugin in it. You can copy the plugin from the AriPoints [Custom Plugins](/AriPoints/Custom-Plugins) page.
+    </Note>
+
+    **1. Points.TakeOrder**
+
+    How many points a staff member gets for taking an order.
+
+    **2. Points.CookOrder**
+
+    How many points a staff member gets for making an order.
+
+    Set either one to `0` if you don't want to give points for it.
+  </Accordion>
+
+  <Accordion title="Payments">
+    **1. Payments.Card**
+
+    Lets people pay by card. They type a PIN on the screen.
+
+    **2. Payments.Contactless**
+
+    Lets people tap to pay with their AriPOS Phone.
+
+    **3. Payments.PayAtCounter**
+
+    Lets people order on a kiosk or their phone and pay at the counter after.
+
+    **4. Payments.SelfPay**
+
+    Lets staff pay for their own food when they ring it up themselves. `SelfPayInStudio` is the same thing, but only while you test in Studio.
+
+    **5. Payments.PhoneRange**
+
+    How close a phone has to be to a register to pay, in studs.
+
+    **6. Payments.SplitBill**
+
+    Lets staff split what is owed into parts that are paid one by one. New in V1.2.1.
+
+    **7. Payments.Refunds**
+
+    Lets staff refund a paid order from its details. New in V1.2.1.
+
+    **8. Payments.OnlyNamedPayer**
+
+    Lets staff lock a sale to one customer. They press **Customer** in the details of the sale and type a username, then only that player can pay for it. New in V1.2.1.
+
+    **9. Payments.Tips**
+
+    After paying, customers can tip the person who served them in Robux. New in V1.2.1.
+
+    * `Enabled` turns tips on or off
+    * `Amounts` are the buttons they can pick from. You can have up to 6, each from 10 to 500 Robux
+
+    ```lua
+    Tips = {
+    	Enabled = true,
+    	Amounts = { 25, 50, 100 },
+    },
+    ```
+
+    <Info>
+      Only customers with Roblox Plus can tip, this is a Roblox rule. Roblox gives 90% to the staff member and 10% to your game. In Studio no Robux are taken, it is only a test.
+    </Info>
+
+    **10. Payments.Wallet**
+
+    Takes the money from a leaderstat in your game. If someone does not have enough, the payment is declined.
+
+    * `Enabled` turns it on or off
+    * `Leaderstat` is the exact name of your leaderstat, like `"Cash"`
+
+    **11. Payments.Tabs**
+
+    Tabs let people order now and pay later, like at a bar. `Enabled` turns them on, then `Registers` and `Handheld` choose where they can be used.
+  </Accordion>
+
+  <Accordion title="Tills">
+    This is about signing in to registers and handhelds. All of it is new in V1.2.1.
+
+    **1. Tills.OneEach**
+
+    If true, each person can only be signed in to one till at a time.
+
+    **2. Tills.StillHereAfter**
+
+    How long a till can go without a sale before it asks whoever is signed in if they are still there. Set it to `0` to never ask.
+
+    **3. Tills.StillHereTime**
+
+    How long they have to press "I'm here" before they are signed out.
+
+    **4. Tills.ManagersCanStepIn**
+
+    Lets managers use a till that someone else is signed in to. Managers can always sign people out, even if this is off.
+  </Accordion>
+
+  <Accordion title="Manager Approval">
+    These are things staff have to ask a manager for. Managers say yes or no on their AriPOS Phone. New in V1.2.1.
+
+    **1. ManagerApproval.Refunds**
+
+    Giving someone their money back.
+
+    **2. ManagerApproval.CloseUnpaidTab**
+
+    Closing someone's tab without it being paid.
+
+    **3. ManagerApproval.Discounts**
+
+    Taking a discount off a sale.
+
+    **4. ManagerApproval.CancelOrders**
+
+    Cancelling an order on the kitchen display.
+
+    <Info>
+      If something needs a manager and there are none in the server, staff can't do it until one joins.
+    </Info>
+  </Accordion>
+
+  <Accordion title="Register & Customer Screen">
+    **1. Register.Tabs**
+
+    The tabs along the top of the register. `"All"` is your whole menu, `"Orders"` is today's orders and `"Tabs"` is people's tabs. Everything else has to be spelled the same as one of your `Categories`.
+
+    ```lua
+    Tabs = { "All", "Hot drinks", "Cold drinks", "Food", "Orders", "Tabs" },
+    ```
+
+    **2. Register.Columns**
+
+    How many menu cards are in each row.
+
+    **3. CustomerScreen.Look**
+
+    The screen that faces the customer. It can be `"Dark"` or `"Light"`.
+  </Accordion>
+
+  <Accordion title="Handheld">
+    **1. Handheld.Enabled**
+
+    Lets staff pick the handheld up from its dock and carry it around.
+
+    **2. Handheld.Tabs**
+
+    The tabs on the handheld. `"Sale"` is the current sale and `"Tabs"` is people's tabs. The rest have to match your `Categories`.
+
+    **3. Handheld.Scale**
+
+    How big it is in your hand compared to on the dock.
+
+    **4. Handheld.Tilt**
+
+    How far the screen tips up towards you, in degrees.
+
+    **5. Handheld.Tint**
+
+    The colour of the frame it shows in. The colours are the same as `Phone.Tint`.
+
+    **6. Handheld.KeepAfterRespawn**
+
+    If true, staff keep the handheld when they respawn. It goes back when they put it back or leave the game.
+
+    **7. Handheld.TapRange**
+
+    How close a customer's phone has to be to a handheld that is waiting to be paid, in studs.
+
+    **8. Handheld.LockStaff**
+
+    If true, the staff member stands still and can't use the handheld while a customer is paying on it. New in V1.2.1.
+
+    **9. Handheld.LockTimeout**
+
+    How long a customer can take before the staff member can use the handheld again. New in V1.2.1.
+  </Accordion>
+
+  <Accordion title="Battery">
+    Handhelds run down while they are carried and charge on their dock. New in V1.2.1.
+
+    **1. Battery.Enabled**
+
+    Turns the battery on or off.
+
+    **2. Battery.LastsMinutes**
+
+    How many minutes a full battery lasts while it is carried.
+
+    **3. Battery.ChargeMinutes**
+
+    How many minutes it takes to charge from flat to full.
+  </Accordion>
+
+  <Accordion title="Kiosk">
+    **1. Kiosk.Tabs**
+
+    The tabs on the kiosk. These have to match your `Categories`.
+
+    **2. Kiosk.Title and Kiosk.Subtitle**
+
+    The big words on the start screen and the line under them.
+
+    **3. Kiosk.Logo**
+
+    Your own logo, like `"rbxassetid://123456"`. Leave it as `""` to show the AriPOS logo.
+
+    **4. Kiosk.Color**
+
+    The colour of the tile your logo sits on.
+
+    **5. Kiosk.Timeout**
+
+    How long nobody can touch the kiosk before it asks "Are you still ordering?".
+
+    **6. Kiosk.StillOrdering**
+
+    How long that question waits for an answer before the order clears. Set it to `0` to skip the question. New in V1.2.1.
+  </Accordion>
+
+  <Accordion title="Orders">
+    Everything in this section is new in V1.2.1.
+
+    **1. Orders.NotesEnabled**
+
+    Lets staff and customers add a note to an item. `Notes` are the quick notes they can pick from.
+
+    ```lua
+    Notes = { "Extra hot", "No ice", "Less sugar" },
+    ```
+
+    **2. Orders.TypedNotes**
+
+    Lets people write their own note too. Roblox filters it, and it is limited to one a minute.
+
+    **3. Orders.AllergiesEnabled**
+
+    Lets people tell the kitchen about allergies. `Allergies` are the ones they can pick from.
+
+    **4. Orders.GiveItems**
+
+    Gives people the tools for what they bought as soon as they pay. [Custom Menu](/AriPOS/Custom-Menu) shows you how to add the tools.
+  </Accordion>
+
+  <Accordion title="Kitchen">
+    **1. Kitchen.Enabled**
+
+    Should paid orders go to the kitchen display and the order board? If false, AriPOS only takes the payment and there is nothing to make. New in V1.2.1.
+
+    **2. Kitchen.WarnAfter and Kitchen.LateAfter**
+
+    How long before a ticket turns amber, and how long before it turns red.
+
+    **3. Kitchen.OneAtATime**
+
+    If true, staff can only claim one order at a time.
+
+    **4. Kitchen.ClaimCard**
+
+    Shows a card of what to make when you claim an order.
+
+    **5. Kitchen.HideUntilClaimed**
+
+    Hides what is in a new order until someone claims it.
+
+    **6. Kitchen.PrepTime, PerItem and PerOrderAhead**
+
+    These make up the time the customer sees on their phone. It starts at `PrepTime`, adds `PerItem` for each item and adds `PerOrderAhead` for each order in front of theirs.
+
+    **7. Kitchen.Commands**
+
+    Lets staff claim and finish orders in chat. Everything about this is on the [Commands](/AriPOS/Commands) page.
+  </Accordion>
+
+  <Accordion title="Order Board">
+    **1. Board.Template**
+
+    The layout of the board. You can pick `"Classic"`, `"Split"`, `"Spotlight"` or `"Tiles"`.
+
+    **2. Board.Preparing and Board.Ready**
+
+    The headings over the orders that are being made and the orders that are ready.
+
+    **3. Board.ShowNames**
+
+    Shows the customer's name with their number.
+
+    **4. Board.Hint**
+
+    The line along the bottom of the board.
+
+    **5. Board.ReadyClearsAfter**
+
+    How long a ready order stays on the board if nobody marks it as collected.
+
+    **6. Board.Showcase**
+
+    Slides your menu across the board. `Speed` is how fast it slides and `CollectPause` is how long it stops to show a number that is ready.
+  </Accordion>
+
+  <Accordion title="AriPOS Phone">
+    **1. Phone.GiveToEveryone and Phone.GiveToStaff**
+
+    Who gets the AriPOS Phone in their backpack. Customers need it to tap to pay and to see their receipts.
+
+    **2. Phone.PayOnly**
+
+    If true, the phone is only for paying. If false, people can also order from it. New in V1.2.1.
+
+    **3. Phone.Tint**
+
+    The colour of the phone. You can pick `"Natural"`, `"Silver"`, `"Blue"`, `"Mint"`, `"Lilac"` or `"Black"`.
+
+    **4. Phone.Bezel, Phone.Notices and Phone.Layout**
+
+    We recommend leaving these three how they are.
+
+    **5. Phone.DailyGoal**
+
+    The meter in the manager view fills up as today's takings get to this number.
+
+    **6. Phone.Tracker**
+
+    Lets customers follow their order on their phone. You can change every line it says in `Text`.
+  </Accordion>
+
+  <Accordion title="Theme">
+    This is how you change the colours and corners of every screen. It has its own page, please look at [Custom Themes](/AriPOS/Custom-Themes).
+  </Accordion>
+
+  <Accordion title="Motion, Camera & Sounds">
+    **1. Motion.Enabled and Motion.Speed**
+
+    Turns the animations on or off. For the speed, `2` is twice as fast and `0.5` is half speed.
+
+    **2. Camera.ZoomFill**
+
+    How much of your view a screen fills when you use it, from `0.5` to `1`.
+
+    **3. Camera.ZoomFov and Camera.ZoomTime**
+
+    The field of view while you are zoomed in, and how long it takes to get there.
+
+    **4. Camera.SeeCustomer**
+
+    Shows a button next to the register's screen that turns the camera to the customer and back.
+
+    **5. Camera.HideBlockers**
+
+    Fades out avatars that are standing in front of the screen you are using. Only you see this.
+
+    **6. Sounds**
+
+    `Chime` plays a sound when a payment goes through or an order is ready. Put your sound in `ChimeId` and set how loud it is with `Volume`, from 0 to 1.
+  </Accordion>
+
+  <Accordion title="Menu, Categories & Discounts">
+    **1. Categories and Menu**
+
+    Your categories and everything you sell. These have their own page, please look at [Custom Menu](/AriPOS/Custom-Menu).
+
+    **2. LowStock**
+
+    Menus show "3 left" once an item with a `Stock` number gets this low.
+
+    **3. Discounts**
+
+    Discounts that staff can take off a sale at the register. Add one line for each discount.
+
+    ```lua
+    Discounts = {
+    	Enabled = true,
+    	{ Name = "Staff", Percent = 50 },
+    	{ Name = "Happy hour", Percent = 20 },
+    },
+    ```
+
+    **4. DiscountCodes**
+
+    Codes that customers type in on a kiosk or their phone. Use `Percent` to take a percentage off, or `Amount` to take off an amount of your currency. Capitals don't matter. New in V1.2.1.
+
+    ```lua
+    DiscountCodes = {
+    	Enabled = true,
+    	Codes = {
+    		{ Code = "WELCOME10", Percent = 10 },
+    		{ Code = "TREAT", Amount = 2 },
+    	},
+    },
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Testing it
+
+**1. Press Play in Studio**
+
+**2. Press Sign in on a register**
+
+**3. Add something from the menu and press Charge**
+
+**4. Pay for it with your AriPOS Phone or by card**
+
+If you see `[AriPOS] running` and a number of devices in the Output, everything has been found.
+
+# That's it!
+
+That is it! AriPOS is ready to be used in your game.
+
+# Extra Support
+
+<AccordionGroup>
+  <Accordion title="Nothing turns on">
+    Check that the AriPOS folder is in Workspace and that you only have one of them. Then look at the Output for anything that starts with `[AriPOS]` and find it on the [Errors](/AriPOS/Errors) page.
+  </Accordion>
+
+  <Accordion title="It works in Studio but disappears in my live game">
+    Your license was not found. Check that **Allow HTTP Requests** is on in your Experience Settings. If it still happens, please contact support in our [Discord server](https://discord.gg/ariproducts).
+  </Accordion>
+
+  <Accordion title="A category is missing on the kiosk or register">
+    The name has to be in `Categories` and also in the `Tabs` of that device, spelled the same way.
+  </Accordion>
+
+  <Accordion title="My staff can't use the registers">
+    Check `Staff.GroupId` and `Staff.MinimumRank`. The rank is a number from 0 to 255, you can find it in your group's role settings.
+  </Accordion>
+</AccordionGroup>
