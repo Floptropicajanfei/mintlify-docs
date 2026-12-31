@@ -8,8 +8,8 @@
     "dark": "#1f1480"
   },
   "favicon": {
-    "light": "/favicon.png",
-    "dark": "/images/Union.png"
+    "light": "/images/favicon.png",
+    "dark": "/images/favicon.png"
   },
   "navigation": {
     "tabs": [
@@ -29,7 +29,7 @@
               {
                 "group": "Features",
                 "pages": [
-                  "hi",
+                  "custom-themes",
                   "custom-tv-models",
                   "more-soon"
                 ]
@@ -48,8 +48,8 @@
     ]
   },
   "logo": {
-    "light": "/favicon.png",
-    "dark": "/images/Union.png"
+    "light": "/images/favicon.png",
+    "dark": "/images/favicon.png"
   },
   "navbar": {
     "links": [
