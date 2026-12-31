@@ -1,6 +1,6 @@
-/* AriProducts docs, made to look like ariproducts.aricorp.co.uk */
+/* AriProducts docs, made to match ariproducts.aricorp.co.uk */
 
-/* The same font as the website */
+/* Fonts from the website */
 @font-face {
   font-family: "sf";
   src: url("https://ariproducts.aricorp.co.uk/_next/static/immutable/media/SFPro-s.p.2hxfgmfl-ymx5.woff2") format("woff2");
@@ -9,22 +9,53 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "wordmark";
+  src: url("https://ariproducts.aricorp.co.uk/_next/static/immutable/media/SFPro_ExpandedBlack_Wordmark-s.p.1x-bi4s7qo19-.woff2") format("woff2");
+  font-display: block;
+}
+
+/* Colours from the website */
 :root {
   --ari-black: #050505;
-  --ari-surface: #0e0e0e;
-  --ari-surface-2: #161616;
+  --ari-card: rgba(14, 14, 14, 0.82);
+  --ari-card-hover: rgba(30, 30, 30, 0.9);
   --ari-line: rgba(255, 255, 255, 0.1);
   --ari-text: #ececec;
-  --ari-muted: #a3a3a3;
+  --ari-body: rgba(236, 236, 236, 0.72);
+  --ari-soft: rgba(255, 255, 255, 0.58);
+  --ari-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark:root {
+  --primary: 236 236 236;
+  --primary-light: 255 255 255;
+  --primary-dark: 22 22 22;
+  --background-dark: 5 5 5;
 }
 
 html {
-  background: var(--ari-black);
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+html,
+html.dark {
+  background: var(--ari-black) !important;
+}
+
+html #background-color,
+html #background-color ~ span[style*="radial-gradient"] {
+  display: none !important;
 }
 
 body {
-  background: transparent;
+  position: relative;
   color: var(--ari-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body,
@@ -34,88 +65,502 @@ body textarea {
   font-family: "sf", -apple-system, system-ui, sans-serif;
 }
 
-/* The ferns at the top, fading into black */
+::selection {
+  color: #050505;
+  background: #ececec;
+}
+
+/* The ferns, fading into nothing so there is never a line */
 body::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 600px;
+  height: clamp(620px, 100svh, 1100px);
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(5, 5, 5, 0.5) 0%, rgba(5, 5, 5, 0.72) 40%, rgba(5, 5, 5, 0.9) 70%, #050505 100%),
-    url("https://ariproducts.aricorp.co.uk/ferns.jpg") center 35% / cover no-repeat;
+    linear-gradient(to bottom, rgba(2, 6, 3, 0.6), rgba(2, 6, 3, 0.66) 45%, rgba(2, 6, 3, 0.8)),
+    url("https://ariproducts.aricorp.co.uk/ferns.jpg") 50% 30% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.88) 40%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.48) 60%, rgba(0, 0, 0, 0.28) 70%, rgba(0, 0, 0, 0.12) 80%, rgba(0, 0, 0, 0.03) 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.88) 40%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.48) 60%, rgba(0, 0, 0, 0.28) 70%, rgba(0, 0, 0, 0.12) 80%, rgba(0, 0, 0, 0.03) 90%, transparent 100%);
 }
 
-/* Wide white titles */
-#page-title,
-#content h1,
-#content h2,
-#content h3,
-#content h4 {
+/* Brighter on the home page, like the front of the website */
+html:has(#sidebar li[id="/"][data-active]) body::before {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.3) 24%, rgba(0, 0, 0, 0.42)),
+    url("https://ariproducts.aricorp.co.uk/ferns.jpg") 50% 30% / cover no-repeat;
+}
+
+/* Top bar with no edge, at the top there is only the ferns and it eases in as you scroll */
+html #navbar #navbar-transition {
+  height: 100%;
+  border: 0;
+  background: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+html #navbar #navbar-transition::before,
+html #navbar #navbar-transition::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+}
+
+html #navbar #navbar-transition::before {
+  height: calc(100% + 3.25rem);
+  background: linear-gradient(to bottom, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.9) 25%, rgba(5, 5, 5, 0.78) 42%, rgba(5, 5, 5, 0.58) 56%, rgba(5, 5, 5, 0.36) 69%, rgba(5, 5, 5, 0.17) 81%, rgba(5, 5, 5, 0.05) 91%, rgba(5, 5, 5, 0) 100%);
+}
+
+html #navbar #navbar-transition::after {
+  height: calc(100% + 1.75rem);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0.4) 68%, rgba(0, 0, 0, 0.15) 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0.4) 68%, rgba(0, 0, 0, 0.15) 84%, transparent 100%);
+}
+
+@supports (animation-timeline: scroll()) {
+  html #navbar #navbar-transition::before,
+  html #navbar #navbar-transition::after {
+    animation: ari-bar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 90px;
+  }
+}
+
+@keyframes ari-bar {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html #navbar div {
+  border-color: transparent;
+}
+
+html #navbar .navbar-link a {
+  color: var(--ari-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+html #navbar .navbar-link a:hover {
   color: #ffffff;
-  font-family: "sf", -apple-system, system-ui, sans-serif;
-  font-weight: 800;
-  font-variation-settings: "wdth" 132;
-  letter-spacing: -0.015em;
 }
 
-#page-title {
-  word-break: normal;
+html #topbar-cta-button a {
+  padding: 0.5rem 0.7rem 0.5rem 0.95rem;
+  transition: transform 0.18s var(--ari-ease);
 }
 
-/* Easier to read over the ferns */
-html #header .prose,
-html #header p,
-html #sidebar-content a:not([aria-current]),
-html #table-of-contents a:not([data-active="true"]) {
-  color: #c4c4c4;
-}
-
-/* Sidebar */
-html #sidebar-content li[data-active] > a {
-  background: rgba(14, 14, 14, 0.82);
-  box-shadow: inset 0 0 0 1px var(--ari-line);
-  border-radius: 14px;
-  color: #ffffff;
-}
-
-/* Search, copy page and the button at the top */
-html #search-bar-entry,
-html #page-context-menu button {
-  background: rgba(14, 14, 14, 0.82);
+html #topbar-cta-button a:active {
+  transform: scale(0.97);
 }
 
 html #topbar-cta-button a > span:first-child {
-  background: rgba(14, 14, 14, 0.82);
+  background: var(--ari-card);
   box-shadow: inset 0 0 0 1px var(--ari-line);
   border-radius: 14px;
+  transition: background-color 0.2s;
 }
 
-/* Notes, warnings, code and drop downs */
-html #content .callout {
-  background: rgba(14, 14, 14, 0.82);
+html #topbar-cta-button a:hover > span:first-child {
+  background: var(--ari-card-hover);
+  opacity: 1;
+}
+
+html #topbar-cta-button a > div {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+html #search-bar-entry {
+  height: 2.5rem;
+  background: var(--ari-card);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--ari-line);
+  filter: none;
+  transition: background-color 0.2s;
+}
+
+html #search-bar-entry:hover {
+  background: var(--ari-card-hover);
+}
+
+/* One tab does not need its own row */
+@media (min-width: 1024px) {
+  html:has(.nav-tabs):not(:has(.nav-tabs > a ~ a)) {
+    --topbar-tabs-height: 0rem !important;
+  }
+
+  html #navbar div:has(> .nav-tabs):not(:has(.nav-tabs > a ~ a)) {
+    display: none;
+  }
+
+  html:has(.nav-tabs):not(:has(.nav-tabs > a ~ a)) #content-side-layout {
+    top: 6.5rem;
+    height: calc(100vh - 6.5rem);
+  }
+}
+
+html .nav-tabs a {
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Side menu */
+html :is(#sidebar-content, #mobile-nav) .sidebar-title {
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+html :is(#sidebar-content, #mobile-nav) li > a,
+html :is(#sidebar-content, #mobile-nav) li > button {
+  color: var(--ari-soft);
+  border-radius: 14px;
+  text-shadow: none;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+/* No box edge at the top of the menu */
+html #sidebar-content .sticky.top-0.h-8,
+html #sidebar-content .sticky.top-0.h-8::before,
+html #sidebar-content .sticky.top-0.h-8::after {
+  background: none;
+}
+
+/* The AriProducts link is a title too */
+html :is(#sidebar-content, #mobile-nav) li[id="/"] > a {
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+html :is(#sidebar-content, #mobile-nav) li > a:hover,
+html :is(#sidebar-content, #mobile-nav) li > button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html :is(#sidebar-content, #mobile-nav) li[data-active] > a {
+  color: #ffffff;
+  font-weight: 600;
+  background: var(--ari-card);
+  box-shadow: inset 0 0 0 1px var(--ari-line);
+}
+
+html #table-of-contents-layout a {
+  color: var(--ari-soft);
+  text-shadow: none;
+  transition: color 0.2s;
+}
+
+html #table-of-contents-layout a:hover,
+html #table-of-contents-layout [data-active="true"] a,
+html #table-of-contents-layout a[data-active="true"],
+html #table-of-contents-layout a[aria-current] {
+  color: #ffffff;
+}
+
+/* Page titles, the same as the policies page */
+html #header .eyebrow {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+html #page-title {
+  color: var(--ari-text);
+  font-family: "sf", -apple-system, system-ui, sans-serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 132;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+html #header .prose,
+html #header .prose p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+html:not(:has(#sidebar li[id="/"][data-active])) #header {
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--ari-line);
+}
+
+html:not(:has(#sidebar li[id="/"][data-active])) #header .eyebrow {
+  margin-bottom: 0.9rem;
+}
+
+html #header .prose {
+  margin-top: 1.1rem;
+}
+
+html #page-context-menu button {
+  background: var(--ari-card);
   border-color: var(--ari-line);
-  border-radius: 18px;
 }
 
-html #content .callout [data-component-part="callout-content"] {
+html #page-context-menu button:hover {
+  background: var(--ari-card-hover);
+}
+
+html #page-context-menu button:first-child {
+  border-radius: 14px 0 0 14px;
+}
+
+html #page-context-menu button:last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+/* Copy page sits above the title so the title gets the full width */
+@container page-header (min-width: 520px) {
+  html:not(:has(#sidebar li[id="/"][data-active])) #header div:has(> #page-title) {
+    position: static;
+  }
+
+  html:not(:has(#sidebar li[id="/"][data-active])) #header div:has(> #page-title) > #page-context-menu {
+    position: absolute;
+    top: -0.55rem;
+    right: 0;
+  }
+}
+
+/* Home page opens like the website */
+html:has(#sidebar li[id="/"][data-active]) #page-title {
+  color: #ffffff;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  text-transform: none;
+}
+
+html:has(#sidebar li[id="/"][data-active]) #header .prose p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.05rem;
+}
+
+html:has(#sidebar li[id="/"][data-active]) #header #page-context-menu,
+html:has(#sidebar li[id="/"][data-active]) #pagination {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  html:has(#sidebar li[id="/"][data-active]) #content-area {
+    padding-top: clamp(1rem, 9svh, 6rem);
+  }
+}
+
+/* Text */
+html #content {
+  color: var(--ari-body);
+  line-height: 1.8;
+}
+
+html #content h1,
+html #content h2,
+html #content h3,
+html #content h4 {
+  color: #ffffff;
+  font-family: "sf", -apple-system, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+html #content h3,
+html #content h4 {
+  font-weight: 600;
+}
+
+html #content strong {
   color: var(--ari-text);
 }
 
-html #content [data-component-part="code-block-root"],
-html #content .accordion-group,
-html #content .accordion {
+html #content a.link {
+  color: #ffffff;
+  font-weight: 500;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+html #content hr {
   border-color: var(--ari-line);
-  border-radius: 18px;
 }
 
-#content img {
-  border-radius: 18px;
+html #content img {
+  border-radius: 20px;
 }
 
-/* Step numbers as plain text */
+/* Cards, drop downs and code, the same dark cards as the hub */
+html #content .card,
+html #content .accordion-group,
+html #content .accordion:not(.accordion-group .accordion),
+html #content [data-component-part="code-block-root"],
+html #content .frame {
+  background: var(--ari-card);
+  border: 1px solid var(--ari-line);
+  border-radius: 20px;
+}
+
+/* Notes and warnings keep their own colours */
+html #content .callout a.link,
+html #content .callout strong {
+  color: inherit;
+}
+
+html #content .card {
+  margin: 0.6rem 0;
+  transition: background-color 0.2s, transform 0.18s var(--ari-ease);
+}
+
+html #content .card.cursor-pointer:hover {
+  background: var(--ari-card-hover);
+  border-color: var(--ari-line) !important;
+}
+
+html #content .card.cursor-pointer:active {
+  transform: scale(0.985);
+}
+
+html #content [data-component-part="card-title"] {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+html #content [data-component-part="card-content"],
+html #content [data-component-part="card-content"] * {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.88rem;
+}
+
+html #content [data-component-part="accordion-button"] {
+  padding: 0.95rem 1.25rem;
+  transition: background-color 0.2s;
+}
+
+html #content [data-component-part="accordion-button"]:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html #content [data-component-part="accordion-title"] {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+html #content .code-block {
+  border: 0;
+  border-radius: 20px;
+}
+
+html #content [data-component-part="code-block-root"] {
+  overflow: hidden;
+}
+
+html #content [data-component-part="code-block-root"] pre,
+html #content [data-component-part="code-block-root"] > div {
+  background: transparent !important;
+}
+
 html #content [data-component-part="step-indicator"] {
   background: transparent;
   color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+html #content [data-component-part="step-title"],
+html #content [data-component-part="step-title"] strong {
+  color: #ffffff;
+  font-family: "sf", -apple-system, system-ui, sans-serif;
+  font-weight: 700;
+}
+
+/* Next and previous, the same rows as the hub */
+html #pagination {
+  gap: 0.75rem;
+}
+
+html #pagination > a {
+  flex: 1;
+  justify-content: space-between;
+  padding: 1.05rem 1.25rem;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: var(--ari-card);
+  border: 1px solid var(--ari-line);
+  border-radius: 20px;
+  transition: background-color 0.2s, transform 0.18s var(--ari-ease);
+}
+
+html #pagination > a:hover {
+  background: var(--ari-card-hover);
+}
+
+html #pagination > a:active {
+  transform: scale(0.985);
+}
+
+/* Bottom of the page with the big AriProducts name from the website */
+html #footer {
+  margin-top: 4rem;
+  padding: 0 0 2.5rem;
+  border: 0;
+}
+
+html #footer a {
+  color: #8c8c8c;
+  transition: color 0.2s;
+}
+
+html #footer a:hover {
+  color: var(--ari-text);
+}
+
+body::after {
+  content: "ARIPRODUCTS";
+  content: "ARIPRODUCTS" / "";
+  display: block;
+  overflow: hidden;
+  height: 0.76em;
+  color: #151515;
+  font-family: "wordmark", "sf", sans-serif;
+  font-size: 9.6vw;
+  line-height: 0.76em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  body::after {
+    content: "AP";
+    content: "AP" / "";
+    font-size: 50vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html #content .card,
+  html #pagination > a,
+  html #topbar-cta-button a {
+    transition: none;
+  }
 }
