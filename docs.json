@@ -15,13 +15,8 @@
     "tabs": [
       {
         "tab": "AriCorp Documenation",
-        "groups": [
-          {
-            "group": "AriProducts",
-            "pages": [
-              "index"
-            ]
-          },
+        "pages": [
+          "index",
           {
             "group": "Chronos",
             "pages": [
